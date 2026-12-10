@@ -14,7 +14,7 @@
    COLOUR gece petrolü gökyüzü, kum rengi duvarlar, uyarı sarısı vurgu
    TYPE Figtree 900 başlık + Figtree metin
    LAYOUT üstte başlık+istatistik+konum, altında tam genişlik sahne; kart ızgarası; masaüstünde iki sütunlu detay, telefonda alttan panel */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1e);--ink:light-dark(#16232a,#e8eef0);--mut:light-dark(#566870,#9fb2b8);--pet:light-dark(#1f4e5f,#16394a);--sand:light-dark(#efe2c6,#3a3326);--acc:#f2b705;--line:light-dark(#d9e1e3,#26363d);--card:light-dark(#f6f8f8,#152429);--red:light-dark(#b3361f,#ff8a70);--ok:light-dark(#2d7a4f,#7fd1a0)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1e);--ink:light-dark(#16232a,#e8eef0);--mut:light-dark(#566870,#9fb2b8);--pet:light-dark(#1f4e5f,#16394a);--sand:light-dark(#efe2c6,#3a3326);--acc:#f2b705;--line:light-dark(#d9e1e3,#26363d);--card:light-dark(#f6f8f8,#152429);--red:light-dark(#b3361f,#ff8a70);--r-mutfak:light-dark(#dcefe5,#1c3a31);--r-banyo:light-dark(#d9ecf2,#1a3540);--r-yatak:light-dark(#ece0f1,#30263b);--r-salon:light-dark(#f5e6cc,#3a3124);--r-kiler:light-dark(#f0dfbb,#3b3020);--r-bahce:light-dark(#ddefd4,#1f3a24);--ok:light-dark(#2d7a4f,#7fd1a0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -56,7 +56,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .room:focus-visible .hl{stroke:#f2b705}
 .ff{transform-box:fill-box;transform-origin:center;animation:ff 5s ease-in-out infinite alternate}
 @keyframes ff{0%{transform:translate(0,0);opacity:.15}45%{opacity:1}100%{transform:translate(16px,-20px);opacity:.25}}
-.hint{margin:0;padding:14px 0 18px;color:#bcd6dd;font-size:14px;text-align:center}
+.top{position:relative}
+.wave{display:block;width:100%;height:clamp(28px,4vw,56px);margin-top:-1px}
+.wave path{fill:var(--bg)}
+.hint{margin:0;padding:14px 0 4px;color:#bcd6dd;font-size:14px;text-align:center}
 @media(max-width:760px){.hd{grid-template-columns:1fr}.locw{justify-items:start}.loc{justify-content:flex-start}.stats b{font-size:26px}}
 </style>
 <header class="top band">
@@ -80,6 +83,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <p class="hint">Bir odaya dokun; o odada görülen türler aşağıda listelensin.</p>
  </div>
 </header>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="background:#1a4556"><path d="M0 60V34Q240 6 520 26T1000 22Q1240 8 1440 30V60Z"/></svg>
 
 <style>
 .lhd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
@@ -93,9 +97,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
 .card{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px -12px rgb(10 30 40/.35)}
-.pic{background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--c) 30%,var(--sand)) 0 34%,var(--sand) 72%);aspect-ratio:4/3;display:grid;place-items:center}
+.pic{--rb:var(--sand);background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--c) 26%,var(--rb)) 0 32%,var(--rb) 72%);aspect-ratio:4/3;display:grid;place-items:center}
 .pic svg{width:70%;height:auto;transition:transform .25s}
 .card:hover .pic svg{transform:scale(1.07) rotate(-3deg)}
+.pic .lg,.pic .an{transform-box:fill-box}
+.pic .lg{transform-origin:center}
+.pic .an{transform-origin:50% 100%}
+@media(hover:hover){.card:hover .pic .lg{animation:wig .28s ease-in-out infinite alternate}.card:hover .pic .an{animation:sway .55s ease-in-out infinite alternate}}
+@keyframes wig{from{transform:rotate(-3deg) translateY(1px)}to{transform:rotate(3deg) translateY(-1px)}}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.card.rise{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--i)*60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
 .rk{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgb(255 255 255/.92);color:#16232a}
 .rk i{width:8px;height:8px;border-radius:50%;display:block}
 .cb{padding:14px 16px 16px;display:grid;gap:6px;flex:1}
@@ -104,6 +116,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .cb p{margin:0;font-size:15px;color:var(--mut)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tag.main1{background:var(--rb);border-color:transparent;font-weight:700}
 .more{margin-top:8px;font-size:14px;font-weight:700;color:light-dark(#1f4e5f,#8fd0e0)}
 .empty{padding:40px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:18px;grid-column:1/-1}
 </style>
@@ -193,14 +206,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici"></div>
 
 <style>
-.foot{background:var(--sand);font-size:15px}
+.foot{background:#0a1f2b;color:#cfe1e6;font-size:15px;padding-top:clamp(20px,3vw,40px)}
 .foot p{margin:0 0 8px;max-width:80ch}
+.foot b{color:#fff}
+.foot .fm{color:#8fb0ba}
+.wave2{display:block;width:100%;height:clamp(28px,4vw,56px);background:var(--bg);margin-bottom:-1px}
+.wave2 path{fill:#0a1f2b}
 </style>
+<svg class="wave2" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V28Q300 2 620 22T1180 18Q1330 10 1440 24V60Z"/></svg>
 <footer class="foot band">
  <div class="wrap">
   <p><b>Güvenlik notu:</b> Bilgiler genel rehber niteliğindedir. Kimyasal ürünlerde yalnızca Sağlık Bakanlığı ruhsatlı biyosidal ürünleri kullanın, etiketi okuyun; çocuk ve evcil hayvanları uzak tutun. Doğal karışımlar da (ör. borik asit) yutulursa zararlıdır.</p>
   <p>Zehirlenme şüphesinde Ulusal Zehir Danışma Merkezi: <b>114</b> · Acil: <b>112</b></p>
-  <p style="color:var(--mut)">Prototip sürüm 0.7. İçerik taslaktır ve uzman onayından geçirilecektir. Gerçek fotoğraflar Wikimedia Commons'tan alınmıştır; lisansları detay ekranında belirtilmiştir.</p>
+  <p class="fm">Prototip sürüm 0.9. İçerik taslaktır ve uzman onayından geçirilecektir. Gerçek fotoğraflar Wikimedia Commons'tan alınmıştır; lisansları detay ekranında belirtilmiştir.</p>
  </div>
 </footer>
 
@@ -213,17 +231,17 @@ const S={loc:'konut',room:null,q:''};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function legs(cx,cy,n,len,spread,col){let o='';for(let i=0;i<n;i++){const y=cy-spread+i*(2*spread/(n-1));for(const s of[-1,1]){const x1=cx+s*10,x2=cx+s*(10+len*.6),y2=y+(i-1)*8,x3=cx+s*(10+len),y3=y2+10;o+=`<path d="M${x1} ${y}L${x2} ${y2}L${x3} ${y3}" stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}}return o}
+function legs(cx,cy,n,len,spread,col){let o='<g class="lg">';for(let i=0;i<n;i++){const y=cy-spread+i*(2*spread/(n-1));for(const s of[-1,1]){const x1=cx+s*10,x2=cx+s*(10+len*.6),y2=y+(i-1)*8,x3=cx+s*(10+len),y3=y2+10;o+=`<path d="M${x1} ${y}L${x2} ${y2}L${x3} ${y3}" stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}}return o+'</g>'}
 function bug(t,c){
  const d='#2a211b',sh='<ellipse cx="60" cy="108" rx="34" ry="6" fill="#000" opacity=".12"/>',hl='rgba(255,255,255,.35)';let g='';
- if(t==='roach')g=legs(60,64,3,30,18,d)+`<path d="M52 30Q40 10 28 6M68 30Q80 10 92 6" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="60" cy="66" rx="20" ry="34" fill="${c}"/><ellipse cx="60" cy="36" rx="12" ry="8" fill="#d9a066"/><path d="M60 42V98" stroke="${d}" stroke-opacity=".35" stroke-width="2"/><ellipse cx="52" cy="58" rx="5" ry="18" fill="${hl}"/>`;
- else if(t==='ant')g=legs(60,62,3,28,12,d)+`<path d="M54 30L44 18L36 22M66 30L76 18L84 22" stroke="${d}" stroke-width="2.5" fill="none"/><circle cx="60" cy="34" r="10" fill="${c}"/><ellipse cx="60" cy="58" rx="8" ry="12" fill="${c}"/><ellipse cx="60" cy="86" rx="15" ry="18" fill="${c}"/><ellipse cx="55" cy="82" rx="4" ry="9" fill="${hl}"/>`;
- else if(t==='bedbug')g=legs(60,64,3,24,16,d)+`<path d="M55 34L48 24M65 34L72 24" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="60" cy="68" rx="26" ry="28" fill="${c}"/><ellipse cx="60" cy="38" rx="10" ry="7" fill="${c}"/>${[56,66,76,86].map(y=>`<path d="M40 ${y}Q60 ${y+4} 80 ${y}" stroke="${d}" stroke-opacity=".3" stroke-width="2" fill="none"/>`).join('')}<ellipse cx="50" cy="60" rx="6" ry="12" fill="${hl}"/>`;
- else if(t==='silver')g=legs(60,48,3,18,10,d)+`<path d="M55 20L44 6M65 20L76 6M56 96L46 114M60 98V116M64 96L74 114" stroke="${d}" stroke-width="2" fill="none"/><path d="M60 18C76 22 76 44 70 70C66 86 62 96 60 98C58 96 54 86 50 70C44 44 44 22 60 18Z" fill="${c}"/>${[34,44,54,64,74].map(y=>`<path d="M49 ${y}Q60 ${y+4} 71 ${y}" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>`).join('')}`;
- else if(t==='moth')g=`<path d="M56 30L46 16M64 30L74 16" stroke="${d}" stroke-width="2" fill="none"/><path d="M60 38L14 78Q22 94 56 86Z" fill="${c}"/><path d="M60 38L106 78Q98 94 64 86Z" fill="${c}"/><path d="M60 40L26 74M60 40L94 74" stroke="${d}" stroke-opacity=".2" stroke-width="2"/><ellipse cx="60" cy="62" rx="6" ry="28" fill="#8a7450"/><circle cx="60" cy="34" r="6" fill="#8a7450"/>`;
- else if(t==='mosquito')g=legs(60,60,3,46,6,d)+`<path d="M60 30V14" stroke="${d}" stroke-width="2"/><ellipse cx="44" cy="52" rx="20" ry="7" transform="rotate(-25 44 52)" fill="#cfd8dc" opacity=".8"/><ellipse cx="76" cy="52" rx="20" ry="7" transform="rotate(25 76 52)" fill="#cfd8dc" opacity=".8"/><ellipse cx="60" cy="72" rx="5" ry="22" fill="${c}"/><circle cx="60" cy="34" r="6" fill="${c}"/>`;
- else if(t==='flea')g=`<path d="M48 78L30 92L22 108M74 78L92 92L100 108M54 82L46 100M66 82L74 100" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="62" rx="22" ry="30" fill="${c}"/><ellipse cx="60" cy="34" rx="9" ry="7" fill="${c}"/><ellipse cx="52" cy="56" rx="5" ry="14" fill="${hl}"/>`;
- else if(t==='spider'){for(let i=0;i<4;i++)for(const s of[-1,1]){const y=50+i*7;g+=`<path d="M${60+s*8} ${y}Q${60+s*34} ${y-24+i*10} ${60+s*48} ${y+16+i*6}" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/>`}g+=`<circle cx="60" cy="52" r="12" fill="${c}"/><ellipse cx="60" cy="80" rx="18" ry="20" fill="${c}"/><ellipse cx="54" cy="76" rx="5" ry="9" fill="${hl}"/>`}
+ if(t==='roach')g=legs(60,64,3,30,18,d)+`<path class="an" d="M52 30Q40 10 28 6M68 30Q80 10 92 6" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="60" cy="66" rx="20" ry="34" fill="${c}"/><ellipse cx="60" cy="36" rx="12" ry="8" fill="#d9a066"/><path d="M60 42V98" stroke="${d}" stroke-opacity=".35" stroke-width="2"/><ellipse cx="52" cy="58" rx="5" ry="18" fill="${hl}"/>`;
+ else if(t==='ant')g=legs(60,62,3,28,12,d)+`<path class="an" d="M54 30L44 18L36 22M66 30L76 18L84 22" stroke="${d}" stroke-width="2.5" fill="none"/><circle cx="60" cy="34" r="10" fill="${c}"/><ellipse cx="60" cy="58" rx="8" ry="12" fill="${c}"/><ellipse cx="60" cy="86" rx="15" ry="18" fill="${c}"/><ellipse cx="55" cy="82" rx="4" ry="9" fill="${hl}"/>`;
+ else if(t==='bedbug')g=legs(60,64,3,24,16,d)+`<path class="an" d="M55 34L48 24M65 34L72 24" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="60" cy="68" rx="26" ry="28" fill="${c}"/><ellipse cx="60" cy="38" rx="10" ry="7" fill="${c}"/>${[56,66,76,86].map(y=>`<path d="M40 ${y}Q60 ${y+4} 80 ${y}" stroke="${d}" stroke-opacity=".3" stroke-width="2" fill="none"/>`).join('')}<ellipse cx="50" cy="60" rx="6" ry="12" fill="${hl}"/>`;
+ else if(t==='silver')g=legs(60,48,3,18,10,d)+`<path class="an" d="M55 20L44 6M65 20L76 6M56 96L46 114M60 98V116M64 96L74 114" stroke="${d}" stroke-width="2" fill="none"/><path d="M60 18C76 22 76 44 70 70C66 86 62 96 60 98C58 96 54 86 50 70C44 44 44 22 60 18Z" fill="${c}"/>${[34,44,54,64,74].map(y=>`<path d="M49 ${y}Q60 ${y+4} 71 ${y}" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>`).join('')}`;
+ else if(t==='moth')g=`<path class="an" d="M56 30L46 16M64 30L74 16" stroke="${d}" stroke-width="2" fill="none"/><path d="M60 38L14 78Q22 94 56 86Z" fill="${c}"/><path d="M60 38L106 78Q98 94 64 86Z" fill="${c}"/><path d="M60 40L26 74M60 40L94 74" stroke="${d}" stroke-opacity=".2" stroke-width="2"/><ellipse cx="60" cy="62" rx="6" ry="28" fill="#8a7450"/><circle cx="60" cy="34" r="6" fill="#8a7450"/>`;
+ else if(t==='mosquito')g=legs(60,60,3,46,6,d)+`<path class="an" d="M60 30V14" stroke="${d}" stroke-width="2"/><ellipse cx="44" cy="52" rx="20" ry="7" transform="rotate(-25 44 52)" fill="#cfd8dc" opacity=".8"/><ellipse cx="76" cy="52" rx="20" ry="7" transform="rotate(25 76 52)" fill="#cfd8dc" opacity=".8"/><ellipse cx="60" cy="72" rx="5" ry="22" fill="${c}"/><circle cx="60" cy="34" r="6" fill="${c}"/>`;
+ else if(t==='flea')g=`<path class="lg" d="M48 78L30 92L22 108M74 78L92 92L100 108M54 82L46 100M66 82L74 100" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="62" rx="22" ry="30" fill="${c}"/><ellipse cx="60" cy="34" rx="9" ry="7" fill="${c}"/><ellipse cx="52" cy="56" rx="5" ry="14" fill="${hl}"/>`;
+ else if(t==='spider'){g='<g class="lg">';for(let i=0;i<4;i++)for(const s of[-1,1]){const y=50+i*7;g+=`<path d="M${60+s*8} ${y}Q${60+s*34} ${y-24+i*10} ${60+s*48} ${y+16+i*6}" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/>`}g+=`</g><circle cx="60" cy="52" r="12" fill="${c}"/><ellipse cx="60" cy="80" rx="18" ry="20" fill="${c}"/><ellipse cx="54" cy="76" rx="5" ry="9" fill="${hl}"/>`}
  else if(t==='fly')g=legs(60,70,3,24,10,d)+`<ellipse cx="38" cy="56" rx="24" ry="12" transform="rotate(-30 38 56)" fill="#dfe7ea" opacity=".85"/><ellipse cx="82" cy="56" rx="24" ry="12" transform="rotate(30 82 56)" fill="#dfe7ea" opacity=".85"/><ellipse cx="60" cy="72" rx="15" ry="22" fill="${c}"/><circle cx="60" cy="42" r="12" fill="${c}"/><circle cx="52" cy="40" r="6" fill="#a8432c"/><circle cx="68" cy="40" r="6" fill="#a8432c"/>`;
  return `<svg viewBox="0 0 120 120" aria-hidden="true">${sh}${g}</svg>`;
 }
@@ -297,15 +315,19 @@ const houseRO=new ResizeObserver(()=>{const w=$('#house').parentElement.clientWi
 /* ---------- liste ---------- */
 function chips(){$('#chips').innerHTML=[['',`Tüm odalar`],...Object.entries(ROOMS)].map(([k,v])=>`<button class="chip" data-r="${k}" aria-pressed="${(S.room||'')===k}">${v}</button>`).join('');document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setRoom(b.dataset.r||null))}
 const RK=[null,['Düşük risk','#3aa66a'],['Orta risk','#e0a400'],['Yüksek risk','#d0482c']];
-function grid(){
+function grid(anim=true){
  const q=S.q.toLocaleLowerCase('tr');
  const L=vis().filter(p=>(!S.room||p.od.includes(S.room))&&(!q||(p.ad+' '+p.lat+' '+p.oz).toLocaleLowerCase('tr').includes(q)));
  $('#count').textContent=`${L.length} tür gösteriliyor${S.room?' · '+ROOMS[S.room]:''}`;
- $('#grid').innerHTML=L.length?L.map(p=>`<button class="card" data-id="${esc(p.id)}" style="--c:${esc(p.c)}"><span class="rk"><i style="background:${RK[p.r][1]}"></i>${RK[p.r][0]}</span><div class="pic">${bug(p.t,p.c)}</div><div class="cb"><h3>${esc(p.ad)}</h3><span class="lat">${esc(p.lat)}</span><p>${esc(p.oz)}</p><div class="tags">${p.od.slice(0,3).map(o=>`<span class="tag">${ROOMS[o]}</span>`).join('')}</div><span class="more">Tanı ve mücadele →</span></div></button>`).join(''):`<div class="empty">Bu seçimle eşleşen tür yok. Aramayı temizle ya da başka bir oda seç.</div>`;
+ $('#grid').innerHTML=L.length?L.map((p,i)=>`<button class="card${anim?' rise':''}" data-id="${esc(p.id)}" style="--c:${esc(p.c)};--i:${i}"><span class="rk"><i style="background:${RK[p.r][1]}"></i>${RK[p.r][0]}</span><div class="pic" style="--rb:var(--r-${esc(p.od[0])})">${bug(p.t,p.c)}</div><div class="cb"><h3>${esc(p.ad)}</h3><span class="lat">${esc(p.lat)}</span><p>${esc(p.oz)}</p><div class="tags">${p.od.slice(0,3).map((o,i)=>`<span class="tag${i?'':' main1'}" style="--rb:var(--r-${o})">${ROOMS[o]}</span>`).join('')}</div><span class="more">Tanı ve mücadele →</span></div></button>`).join(''):`<div class="empty">Bu seçimle eşleşen tür yok. Aramayı temizle ya da başka bir oda seç.</div>`;
  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>open(c.dataset.id));
 }
 function setRoom(r){S.room=S.room===r?null:r;house();chips();grid()}
-function stats(){const dg=P.reduce((a,p)=>a+(p.dog||[]).length,0);$('#stats').innerHTML=[[P.length,'tür'],[dg,'doğal yöntem'],[Object.keys(ROOMS).length,'oda ve alan']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}
+function stats(){const dg=P.reduce((a,p)=>a+(p.dog||[]).length,0),V=[[P.length,'tür'],[dg,'doğal yöntem'],[Object.keys(ROOMS).length,'oda ve alan']];
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ $('#stats').innerHTML=V.map(([n,t])=>`<div><b data-n="${n}" aria-label="${n}">${calm?n:0}</b><span>${t}</span></div>`).join('');
+ if(calm)return;const bs=[...document.querySelectorAll('#stats b')],t0=performance.now(),D=1100;
+ const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);bs.forEach(b=>b.textContent=Math.round(+b.dataset.n*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
 /* ---------- detay ---------- */
 const SAFE=`<details class="safe"><summary>Kimyasal ürünü güvenle uygulamak: 8 adım</summary><ol>
@@ -327,7 +349,7 @@ let last=null,cur=null;
 function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 function open(id){const p=P.find(x=>x.id===id);if(!p)return;cur=p;last=document.activeElement;
  const T=[['fiz','Fiziksel'],['dog','Doğal ve ev yapımı'],['kim','Kimyasal (uzman önerili)']];
- $('#panel').innerHTML=`<div class="ph"><div class="pic" style="--c:${esc(p.c)}">${bug(p.t,p.c)}</div><div><h2 id="dname">${esc(p.ad)}</h2><span class="lat">${esc(p.lat)}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>
+ $('#panel').innerHTML=`<div class="ph"><div class="pic" style="--c:${esc(p.c)};--rb:var(--r-${esc(p.od[0])})">${bug(p.t,p.c)}</div><div><h2 id="dname">${esc(p.ad)}</h2><span class="lat">${esc(p.lat)}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>
  <div class="pgrid"><div class="pl">${photo(p)}<div class="facts"><div class="fact"><b>Nerede yaşar</b>${esc(p.ner)}</div><div class="fact"><b>Nasıl anlarsın</b>${esc(p.bel)}</div></div></div>
  <div class="pr"><div class="tabs" role="tablist">${T.map(([k,v],i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${i===0}">${v}</button>`).join('')}</div>
  <div class="tp" id="tp"></div><div class="pro"><b>Ne zaman uzman çağırmalı?</b> ${esc(p.pro)}</div></div></div>`;
@@ -357,7 +379,7 @@ function closeLB(){const lb=$('#lb');lb.classList.remove('open');lb.innerHTML=''
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')close()};
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#lb').classList.contains('open'))closeLB();else if($('#sheet').classList.contains('open'))close()});
 document.querySelectorAll('.loc button').forEach(b=>b.onclick=()=>{S.loc=b.dataset.loc;document.querySelectorAll('.loc button').forEach(x=>x.setAttribute('aria-pressed',x===b));house();grid()});
-$('#q').oninput=e=>{S.q=e.target.value;grid()};
+$('#q').oninput=e=>{S.q=e.target.value;grid(false)};
 stats();house();chips();grid();
 }
 </script>
