@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evdeki Böcekler Rehberi</title>
-<meta name="claude:search" content="Evlerde, apartmanlarda, villalarda ve otellerde görülen böcek türlerini tanıtan etkileşimli bir rehber prototipi. Kesitli bir ev çiziminde odaya tıklayarak o odada yaşayan türleri süzer, her tür için belirtileri ve fiziksel, doğal ve kimyasal mücadele yöntemlerini sekmelerde okursunuz. Sade, tiksindirmeyen çizimlerle bir saha rehberi kataloğu gibi görünür.">
+<meta name="claude:search" content="Evlerde, apartmanlarda, villalarda ve otellerde görülen böcek türlerini tanıtan etkileşimli bir rehber. Gece sahnesindeki kesitli bir evde odaya dokunarak o odada yaşayan türleri süzer, her tür için gerçek fotoğrafı tam ekran büyütür, belirtileri ve fiziksel, doğal ve kimyasal mücadele yöntemlerini sekmelerde okursunuz. Sade çizimli kartlar ve etkinlik rozetli doğal yöntemlerle bir saha rehberi kataloğu gibi görünür.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: sakin, güven veren, bilgilendirici; tiksindirmeyen
-   IDEA bir saha rehberi kataloğu + evin kesit çizimi (hangi odada ne yaşar)
-   PICTURE tıklanabilir kesitli ev; her odada tür sayısı rozeti
-   COLOUR petrol mavisi zemin bandı, kum rengi duvarlar, uyarı sarısı vurgu
-   TYPE Figtree 800 başlık + Figtree metin
-   LAYOUT üstte başlık + konum seçici, altında tam genişlik ev; sonra oda çipleri, arama, kart ızgarası; detay alttan açılan panel */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1e);--ink:light-dark(#16232a,#e8eef0);--mut:light-dark(#566870,#9fb2b8);--pet:light-dark(#1f4e5f,#16394a);--pet2:light-dark(#2b6377,#1f4b5e);--sand:light-dark(#efe2c6,#3a3326);--sand2:light-dark(#e2cfa6,#4a4130);--acc:#f2b705;--line:light-dark(#d9e1e3,#26363d);--card:light-dark(#f6f8f8,#152429);--red:light-dark(#b3361f,#ff8a70);--ok:light-dark(#2d7a4f,#7fd1a0)}
+/* VOICE everyday: sakin, güven veren, merak uyandıran; tiksindirmeyen
+   IDEA bir saha rehberi kataloğu + gece sahnesinde kesitli ev (hangi odada ne yaşar)
+   PICTURE tıklanabilir gece sahnesi: ev, bahçe, sokak lambası, ateş böcekleri; geniş ekranda panorama
+   COLOUR gece petrolü gökyüzü, kum rengi duvarlar, uyarı sarısı vurgu
+   TYPE Figtree 900 başlık + Figtree metin
+   LAYOUT üstte başlık+istatistik+konum, altında tam genişlik sahne; kart ızgarası; masaüstünde iki sütunlu detay, telefonda alttan panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1e);--ink:light-dark(#16232a,#e8eef0);--mut:light-dark(#566870,#9fb2b8);--pet:light-dark(#1f4e5f,#16394a);--sand:light-dark(#efe2c6,#3a3326);--acc:#f2b705;--line:light-dark(#d9e1e3,#26363d);--card:light-dark(#f6f8f8,#152429);--red:light-dark(#b3361f,#ff8a70);--ok:light-dark(#2d7a4f,#7fd1a0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1,h2,h3{line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -30,93 +30,120 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <body>
 
 <style>
-.top{background:var(--pet);color:#fff}
-.hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
-.hd h1{font-size:clamp(32px,5vw,50px);font-weight:800}
-.hd p{margin:10px 0 0;color:#d6e6ea;max-width:56ch}
+.top{background:linear-gradient(180deg,#0a1f2b 0%,#123545 55%,#1a4556 100%);color:#fff;padding-bottom:0}
+.hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:8px}
+.hd h1{font-size:clamp(34px,5.2vw,58px);font-weight:900}
+.hd h1 em{font-style:normal;color:var(--acc)}
+.hd p{margin:12px 0 0;color:#cfe1e6;max-width:56ch;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px}
+.stats div{display:flex;align-items:baseline;gap:6px}
+.stats b{font-size:30px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.stats span{color:#9fc1cb;font-size:15px}
+.locw{display:grid;gap:8px;justify-items:end}
+.locw small{color:#9fc1cb;font-size:14px}
 .loc{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.loc button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8fb6c2;background:transparent;color:#fff;font-weight:600}
+.loc button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #5f8f9e;background:rgb(255 255 255/.04);color:#fff;font-weight:600}
 .loc button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#16232a}
-.house{position:relative;aspect-ratio:820/470;max-height:540px;margin:0 auto}
-.house svg{width:100%;height:100%;display:block}
+.house{position:relative;aspect-ratio:820/470;max-height:560px;margin:0 auto}
+.house.wide{aspect-ratio:1240/540;max-height:none}
+.house.mob{aspect-ratio:400/640;max-height:none;max-width:520px}
+.house svg{width:100%;height:100%;display:block;overflow:visible}
 .room{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .room .hl{fill:transparent;stroke:transparent;stroke-width:5;transition:fill .15s}
 .room:hover .hl{fill:rgb(242 183 5/.14)}
 .room.on .hl{fill:rgb(242 183 5/.22);stroke:#f2b705}
 .room:focus{outline:none}
 .room:focus-visible .hl{stroke:#f2b705}
-.house.mob{aspect-ratio:400/640;max-height:none;max-width:520px}
-.hint{margin:12px 0 0;color:#cfe1e6;font-size:14px}
-@media(max-width:700px){.hd{grid-template-columns:1fr}.loc{justify-content:flex-start}}
+.ff{transform-box:fill-box;transform-origin:center;animation:ff 5s ease-in-out infinite alternate}
+@keyframes ff{0%{transform:translate(0,0);opacity:.15}45%{opacity:1}100%{transform:translate(16px,-20px);opacity:.25}}
+.hint{margin:0;padding:14px 0 18px;color:#bcd6dd;font-size:14px;text-align:center}
+@media(max-width:760px){.hd{grid-template-columns:1fr}.locw{justify-items:start}.loc{justify-content:flex-start}.stats b{font-size:26px}}
 </style>
 <header class="top band">
  <div class="wrap">
   <div class="hd">
    <div>
-    <h1>Evdeki böcekler rehberi</h1>
+    <h1>Evdeki böcekler <em>rehberi</em></h1>
     <p>Evinde, apartmanında, villanda ya da otel odanda karşına çıkabilecek türleri tanı; nerede yaşadıklarını, belirtilerini ve nasıl mücadele edileceğini öğren.</p>
+    <div class="stats" id="stats"></div>
    </div>
-   <div class="loc" role="group" aria-label="Yaşam alanı">
-    <button data-loc="konut" aria-pressed="true">Ev ve apartman</button>
-    <button data-loc="villa" aria-pressed="false">Villa ve bahçe</button>
-    <button data-loc="otel" aria-pressed="false">Otel</button>
+   <div class="locw">
+    <small>Nerede yaşıyorsun?</small>
+    <div class="loc" role="group" aria-label="Yaşam alanı">
+     <button data-loc="konut" aria-pressed="true">Ev ve apartman</button>
+     <button data-loc="villa" aria-pressed="false">Villa ve bahçe</button>
+     <button data-loc="otel" aria-pressed="false">Otel</button>
+    </div>
    </div>
   </div>
   <div class="house" id="house"></div>
-  <p class="hint">Bir odaya dokun, o odada görülen türler aşağıda listelensin.</p>
+  <p class="hint">Bir odaya dokun; o odada görülen türler aşağıda listelensin.</p>
  </div>
 </header>
 
 <style>
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.lhd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.lhd h2{font-size:clamp(26px,3vw,34px);font-weight:900}
+.count{color:var(--mut);font-size:15px;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 420px}
 .chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
 .chip[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}
 .search{flex:0 1 280px;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Figtree,sans-serif}
-.count{color:var(--mut);font-size:15px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;transition:transform .15s}
-.card:hover{transform:translateY(-3px)}
-.pic{background:var(--sand);aspect-ratio:4/3;display:grid;place-items:center}
-.pic svg{width:72%;height:auto}
-.cb{padding:14px 16px 16px;display:grid;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px -12px rgb(10 30 40/.35)}
+.pic{background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--c) 30%,var(--sand)) 0 34%,var(--sand) 72%);aspect-ratio:4/3;display:grid;place-items:center}
+.pic svg{width:70%;height:auto;transition:transform .25s}
+.card:hover .pic svg{transform:scale(1.07) rotate(-3deg)}
+.rk{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgb(255 255 255/.92);color:#16232a}
+.rk i{width:8px;height:8px;border-radius:50%;display:block}
+.cb{padding:14px 16px 16px;display:grid;gap:6px;flex:1}
 .cb h3{font-size:20px}
 .lat{font-style:italic;color:var(--mut);font-size:14px}
 .cb p{margin:0;font-size:15px;color:var(--mut)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.risk{font-size:13px;font-weight:600;white-space:nowrap}
-.r1{color:var(--ok)}.r2{color:#b07d00}.r3{color:var(--red)}
-.empty{padding:40px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:18px}
+.more{margin-top:8px;font-size:14px;font-weight:700;color:light-dark(#1f4e5f,#8fd0e0)}
+.empty{padding:40px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:18px;grid-column:1/-1}
 </style>
 <main class="band">
  <div class="wrap">
+  <div class="lhd"><h2>Türler</h2><p class="count" id="count"></p></div>
   <div class="tools">
    <div class="chips" id="chips" role="group" aria-label="Oda"></div>
    <input class="search" id="q" type="search" placeholder="Tür ara: karınca, güve…" aria-label="Tür ara">
   </div>
-  <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
  </div>
 </main>
 
 <style>
-.sheet{position:fixed;inset:0;background:rgb(10 20 25/.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{position:fixed;inset:0;background:rgb(6 16 20/.6);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .sheet.open{display:flex}
-.panel{background:var(--bg);width:min(900px,100%);max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:22px max(4vw,16px) 32px}
-.ph{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center}
-.ph .pic{border-radius:16px}
-.ph h2{font-size:clamp(28px,4vw,40px);font-weight:800}
-.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:22px;align-self:start}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
-.fact{background:var(--card);border-radius:14px;padding:12px 14px}
+.panel{background:var(--bg);width:min(900px,100%);max-height:92%;overflow:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:20px max(4vw,16px) 32px}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:16px}
+.ph .pic{border-radius:16px;width:88px}
+.ph h2{font-size:clamp(28px,3.6vw,40px);font-weight:900}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:24px;line-height:1;align-self:start}
+.pgrid{display:grid;gap:18px}
+.real{margin:0;border-radius:18px;overflow:hidden;position:relative;background:#0e1518;aspect-ratio:4/3;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.amb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.25);transform:translateZ(0)}
+.real::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgb(0 0 0/.35));pointer-events:none}
+.main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px}
+.zoom{position:absolute;right:10px;bottom:10px;z-index:1;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#fff;background:rgb(0 0 0/.55);padding:6px 12px;border-radius:999px}
+.credit{font-size:13px;color:var(--mut);margin:8px 0 0}
+.credit a{color:inherit}
+.noph{display:grid;place-items:center;height:100%;color:#9fb2b8;padding:20px;text-align:center;font-size:15px;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.fact{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px}
 .fact b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
-.tabs{display:flex;gap:6px;border-bottom:1.5px solid var(--line);overflow-x:auto}
-.tab{min-height:44px;padding:8px 14px;border:0;background:none;font-weight:600;border-bottom:3px solid transparent;flex:none}
-.tab[aria-selected=true]{border-color:var(--acc)}
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);overflow-x:auto}
+.tab{min-height:44px;padding:8px 14px;border:0;background:none;font-weight:700;border-bottom:3px solid transparent;flex:none;color:var(--mut)}
+.tab[aria-selected=true]{border-color:var(--acc);color:var(--ink)}
 .tp ul{padding-left:20px;margin:14px 0}
 .tp li{margin:8px 0}
-.warn{background:light-dark(#fff4d1,#3a3010);border-radius:12px;padding:10px 14px;font-size:15px}
+.warn{background:light-dark(#fff4d1,#3a3010);border-radius:12px;padding:10px 14px;font-size:15px;margin:14px 0 0}
 .legend{font-size:14px;color:var(--mut);margin:12px 0 10px}
 .nat{display:grid;gap:12px;margin-bottom:14px}
 .nc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -136,29 +163,34 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .safe ol{padding-left:22px;margin:4px 0 12px}
 .safe li{margin:8px 0}
 .pro{margin-top:14px;padding:12px 14px;border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
-.real{margin:18px 0 0;border-radius:16px;overflow:hidden;position:relative;background:#141b1e;aspect-ratio:16/10;display:grid;place-items:center;cursor:zoom-in}
-.real.big{aspect-ratio:auto;height:min(82vh,900px);cursor:zoom-out}
-.amb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(30px) brightness(.55) saturate(1.25);transform:translateZ(0)}
-.real:not(.shown) .amb{filter:blur(22px) brightness(.8) saturate(1.1)}
-.real::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgb(0 0 0/.35));pointer-events:none}
-.main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;opacity:0}
-.real.shown .main{opacity:1}
-.zoom{position:absolute;right:10px;bottom:10px;z-index:1;font-size:13px;font-weight:600;color:#fff;background:rgb(0 0 0/.45);padding:4px 10px;border-radius:999px;display:none}
-.real.shown .zoom{display:block}
-@media(max-width:600px){.real{aspect-ratio:4/3}.main{padding:8px}}
-.veil{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:10px;background:rgb(10 20 25/.35);color:#fff;text-align:center;padding:16px;font-weight:600}
-.real.shown .veil{display:none}
-.veil button{min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--acc);color:#16232a;font-weight:700}
-.credit{font-size:13px;color:var(--mut);margin:6px 0 0}
-.credit a{color:inherit}
-.noph{color:var(--mut);padding:20px;text-align:center;font-size:15px;margin:0}
-.pref{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:6px;min-height:44px}
-.pref input{width:20px;height:20px}
-@media(max-width:600px){.ph{grid-template-columns:90px minmax(0,1fr) auto;gap:12px}}
+@media(min-width:900px){
+ .sheet{align-items:center}
+ .panel{width:min(1140px,94vw);max-height:90vh;border-radius:24px;padding:26px 30px 30px}
+ .ph .pic{width:96px}
+ .pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:start}
+ .pl{position:sticky;top:0}
+}
+@media(max-width:600px){.ph .pic{width:68px}.real{aspect-ratio:4/3}.main{padding:8px}}
 </style>
 <div class="sheet" id="sheet" aria-hidden="true">
  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="dname" id="panel"></div>
 </div>
+
+<style>
+.lb{position:fixed;inset:0;z-index:30;background:#05090b;display:none;color:#fff}
+.lb.open{display:block}
+.lbbar{position:absolute;inset:0 0 auto 0;height:60px;display:flex;align-items:center;gap:10px;padding:0 max(3vw,12px);background:linear-gradient(#000a,#0000)}
+.lbbar p{flex:1;margin:0;font-size:13px;color:#cfd8dc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbbar a{color:inherit}
+.lbbtn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #ffffff55;background:#ffffff14;color:#fff;font-weight:700}
+.lbs{position:absolute;inset:60px 0 0 0;overflow:auto;display:grid;place-items:center;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.lbs img{max-width:100%;max-height:calc(100dvh - 72px);display:block;cursor:zoom-in;user-select:none}
+.lbs.z{display:block}
+.lbs.z img{max-width:none;max-height:none;cursor:zoom-out}
+.lbload{position:absolute;inset:60px 0 0;display:grid;place-items:center;color:#9fb2b8;font-size:15px;pointer-events:none}
+.lbhelp{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:13px;background:#0009;padding:6px 12px;border-radius:999px;color:#dfe7ea;pointer-events:none;white-space:nowrap}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici"></div>
 
 <style>
 .foot{background:var(--sand);font-size:15px}
@@ -168,7 +200,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
  <div class="wrap">
   <p><b>Güvenlik notu:</b> Bilgiler genel rehber niteliğindedir. Kimyasal ürünlerde yalnızca Sağlık Bakanlığı ruhsatlı biyosidal ürünleri kullanın, etiketi okuyun; çocuk ve evcil hayvanları uzak tutun. Doğal karışımlar da (ör. borik asit) yutulursa zararlıdır.</p>
   <p>Zehirlenme şüphesinde Ulusal Zehir Danışma Merkezi: <b>114</b> · Acil: <b>112</b></p>
-  <p style="color:var(--mut)">Prototip sürüm 0.6 — içerik taslaktır; gerçek fotoğraflar Wikimedia Commons'tan, lisansları detay ekranında belirtilmiştir, uzman onayından geçirilecektir.</p>
+  <p style="color:var(--mut)">Prototip sürüm 0.7. İçerik taslaktır ve uzman onayından geçirilecektir. Gerçek fotoğraflar Wikimedia Commons'tan alınmıştır; lisansları detay ekranında belirtilmiştir.</p>
  </div>
 </footer>
 
@@ -186,7 +218,7 @@ function bug(t,c){
  const d='#2a211b',sh='<ellipse cx="60" cy="108" rx="34" ry="6" fill="#000" opacity=".12"/>',hl='rgba(255,255,255,.35)';let g='';
  if(t==='roach')g=legs(60,64,3,30,18,d)+`<path d="M52 30Q40 10 28 6M68 30Q80 10 92 6" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="60" cy="66" rx="20" ry="34" fill="${c}"/><ellipse cx="60" cy="36" rx="12" ry="8" fill="#d9a066"/><path d="M60 42V98" stroke="${d}" stroke-opacity=".35" stroke-width="2"/><ellipse cx="52" cy="58" rx="5" ry="18" fill="${hl}"/>`;
  else if(t==='ant')g=legs(60,62,3,28,12,d)+`<path d="M54 30L44 18L36 22M66 30L76 18L84 22" stroke="${d}" stroke-width="2.5" fill="none"/><circle cx="60" cy="34" r="10" fill="${c}"/><ellipse cx="60" cy="58" rx="8" ry="12" fill="${c}"/><ellipse cx="60" cy="86" rx="15" ry="18" fill="${c}"/><ellipse cx="55" cy="82" rx="4" ry="9" fill="${hl}"/>`;
- else if(t==='bedbug')g=legs(60,64,3,24,16,d)+`<path d="M55 34L48 24M65 34L72 24" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="60" cy="68" rx="26" ry="28" fill="${c}"/><ellipse cx="60" cy="38" rx="10" ry="7" fill="${c}"/>${[56,66,76,86].map(y=>`<path d="M${40} ${y}Q60 ${y+4} 80 ${y}" stroke="${d}" stroke-opacity=".3" stroke-width="2" fill="none"/>`).join('')}<ellipse cx="50" cy="60" rx="6" ry="12" fill="${hl}"/>`;
+ else if(t==='bedbug')g=legs(60,64,3,24,16,d)+`<path d="M55 34L48 24M65 34L72 24" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="60" cy="68" rx="26" ry="28" fill="${c}"/><ellipse cx="60" cy="38" rx="10" ry="7" fill="${c}"/>${[56,66,76,86].map(y=>`<path d="M40 ${y}Q60 ${y+4} 80 ${y}" stroke="${d}" stroke-opacity=".3" stroke-width="2" fill="none"/>`).join('')}<ellipse cx="50" cy="60" rx="6" ry="12" fill="${hl}"/>`;
  else if(t==='silver')g=legs(60,48,3,18,10,d)+`<path d="M55 20L44 6M65 20L76 6M56 96L46 114M60 98V116M64 96L74 114" stroke="${d}" stroke-width="2" fill="none"/><path d="M60 18C76 22 76 44 70 70C66 86 62 96 60 98C58 96 54 86 50 70C44 44 44 22 60 18Z" fill="${c}"/>${[34,44,54,64,74].map(y=>`<path d="M49 ${y}Q60 ${y+4} 71 ${y}" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>`).join('')}`;
  else if(t==='moth')g=`<path d="M56 30L46 16M64 30L74 16" stroke="${d}" stroke-width="2" fill="none"/><path d="M60 38L14 78Q22 94 56 86Z" fill="${c}"/><path d="M60 38L106 78Q98 94 64 86Z" fill="${c}"/><path d="M60 40L26 74M60 40L94 74" stroke="${d}" stroke-opacity=".2" stroke-width="2"/><ellipse cx="60" cy="62" rx="6" ry="28" fill="#8a7450"/><circle cx="60" cy="34" r="6" fill="#8a7450"/>`;
  else if(t==='mosquito')g=legs(60,60,3,46,6,d)+`<path d="M60 30V14" stroke="${d}" stroke-width="2"/><ellipse cx="44" cy="52" rx="20" ry="7" transform="rotate(-25 44 52)" fill="#cfd8dc" opacity=".8"/><ellipse cx="76" cy="52" rx="20" ry="7" transform="rotate(25 76 52)" fill="#cfd8dc" opacity=".8"/><ellipse cx="60" cy="72" rx="5" ry="22" fill="${c}"/><circle cx="60" cy="34" r="6" fill="${c}"/>`;
@@ -196,14 +228,16 @@ function bug(t,c){
  return `<svg viewBox="0 0 120 120" aria-hidden="true">${sh}${g}</svg>`;
 }
 const vis=()=>P.filter(p=>p.loc.includes(S.loc));
+
+/* ---------- sahne ---------- */
 const LAY={
  d:{vb:[820,470],roof:'M38 152L310 48L582 152Z',chim:[440,70,34,60],walls:[58,150,504,290],ground:440,
-   rooms:[['yatak',58,150,300,140],['banyo',358,150,204,140],['salon',58,290,196,150],['mutfak',254,290,160,150],['kiler',414,290,148,150],['bahce',596,250,210,190]],fs:18,moon:[770,60],stars:[[640,40],[700,110],[600,95],[520,30],[90,60],[170,30],[30,110]]},
+   rooms:[['yatak',58,150,300,140],['banyo',358,150,204,140],['salon',58,290,196,150],['mutfak',254,290,160,150],['kiler',414,290,148,150],['bahce',596,250,210,190]],fs:18,moon:[770,60],stars:[[640,40],[700,110],[600,95],[520,30],[90,60],[170,30],[30,110]],ff:[[630,350],[700,335],[790,360],[655,410],[775,405]]},
  m:{vb:[400,640],roof:'M10 132L200 36L390 132Z',chim:[292,58,28,52],walls:[18,130,364,400],ground:530,
-   rooms:[['yatak',18,130,200,150],['banyo',218,130,164,150],['salon',18,280,190,150],['mutfak',208,280,174,150],['kiler',18,430,364,100],['bahce',0,540,400,96]],fs:17,moon:[352,34],stars:[[40,40],[90,18],[130,70],[260,22],[380,96],[20,100]]}
+   rooms:[['yatak',18,130,200,150],['banyo',218,130,164,150],['salon',18,280,190,150],['mutfak',208,280,174,150],['kiler',18,430,364,100],['bahce',0,540,400,96]],fs:17,moon:[352,34],stars:[[40,40],[90,18],[130,70],[260,22],[380,96],[20,100]],ff:[[70,600],[190,590],[300,600]]}
 };
-let lay='d';
-function pill(x,y,label,n,fs){const w=Math.round(label.length*fs*.6)+fs*3.1;const hh=fs*1.9;return `<g pointer-events="none"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${hh/2}" fill="#fff" opacity=".96"/><text x="${x+fs*.75}" y="${y+hh*.68}" font-size="${fs}" font-weight="800" fill="#16232a">${label}</text><circle cx="${x+w-hh/2}" cy="${y+hh/2}" r="${hh/2-3}" fill="${n?'#f2b705':'#d9e1e3'}"/><text x="${x+w-hh/2}" y="${y+hh*.68}" font-size="${fs*.95}" font-weight="800" fill="#16232a" text-anchor="middle">${n}</text></g>`}
+let lay='';
+function pill(x,y,label,n,fs){const w=Math.round(label.length*fs*.6)+fs*3.1;const hh=fs*1.9;return `<g pointer-events="none"><rect x="${x}" y="${y+2}" width="${w}" height="${hh}" rx="${hh/2}" fill="#000" opacity=".12"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${hh/2}" fill="#fff"/><text x="${x+fs*.75}" y="${y+hh*.68}" font-size="${fs}" font-weight="800" fill="#16232a">${label}</text><circle cx="${x+w-hh/2}" cy="${y+hh/2}" r="${hh/2-3}" fill="${n?'#f2b705':'#d9e1e3'}"/><text x="${x+w-hh/2}" y="${y+hh*.68}" font-size="${fs*.95}" font-weight="800" fill="#16232a" text-anchor="middle">${n}</text></g>`}
 function win(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#ffd77a"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="url(#glow)"/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}" stroke="#7a5c45" stroke-width="3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="#7a5c45" stroke-width="4"/><rect x="${x-4}" y="${y+h}" width="${w+8}" height="5" rx="2" fill="#7a5c45"/>`}
 const WALL={yatak:'#f0e2ef',banyo:'#dcedf0',salon:'#f5e7cf',mutfak:'#f7ecd6',kiler:'#e6d4b0'};
 function furn(k,x,y,w,h,fs){
@@ -215,41 +249,62 @@ function furn(k,x,y,w,h,fs){
  if(k==='mutfak'){o+=g(0,`<rect x="0" y="-104" width="150" height="30" rx="3" fill="#7fa99b"/><path d="M50 -104V-74M100 -104V-74" stroke="#5f8a7c" stroke-width="2"/><g opacity=".5">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${i*15}" y="-70" width="13" height="13" fill="#fff"/>`).join('')}</g><rect x="0" y="-50" width="150" height="50" rx="3" fill="#7fa99b"/><rect x="-2" y="-54" width="154" height="8" rx="2" fill="#5b4433"/><path d="M50 -46V0M100 -46V0" stroke="#5f8a7c" stroke-width="2"/><circle cx="44" cy="-24" r="2.5" fill="#fff"/><circle cx="56" cy="-24" r="2.5" fill="#fff"/><rect x="104" y="-40" width="42" height="30" rx="3" fill="#2f3b3f"/><rect x="108" y="-60" width="34" height="6" rx="3" fill="#2f3b3f"/><path d="M118 -62Q120 -70 124 -66T130 -72" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><rect x="14" y="-64" width="22" height="10" rx="3" fill="#c2563a"/>`)}
  if(k==='kiler'){const n=Math.max(1,Math.min(3,Math.floor((w-20)/(110*s))));o+=g(0,[...Array(n)].map((_,j)=>`<g transform="translate(${j*112} 0)">${[0,1,2].map(i=>`<rect x="0" y="${-8-i*30}" width="100" height="5" rx="2" fill="#8a6a4f"/><rect x="6" y="${-30-i*30}" width="18" height="22" rx="3" fill="#e9b949"/><rect x="28" y="${-26-i*30}" width="14" height="18" rx="3" fill="#fff" opacity=".85"/><rect x="46" y="${-32-i*30}" width="24" height="24" rx="2" fill="#c99d6a"/><rect x="74" y="${-24-i*30}" width="16" height="16" rx="8" fill="#c2563a" opacity=".8"/>`).join('')}<rect x="-2" y="-96" width="4" height="96" fill="#8a6a4f"/><rect x="98" y="-96" width="4" height="96" fill="#8a6a4f"/></g>`).join(''))}
  return o}
+function tree(x,b,s,dark){return `<g transform="translate(${x} ${b}) scale(${s})"><rect x="-8" y="-80" width="16" height="80" rx="4" fill="${dark?'#2b2219':'#7a5c45'}"/><circle cx="0" cy="-110" r="44" fill="${dark?'#0f3326':'#2f6b3e'}"/><circle cx="-30" cy="-88" r="30" fill="${dark?'#123b2c':'#3f7a4a'}"/><circle cx="28" cy="-90" r="32" fill="${dark?'#123b2c':'#3f7a4a'}"/><circle cx="-8" cy="-128" r="24" fill="${dark?'#17463a':'#5a9a5e'}"/></g>`}
 function garden(x,y,w,h){const b=y+h;let f='';for(let i=x+10;i<x+w-6;i+=14)f+=`<rect x="${i}" y="${b-46}" width="9" height="40" rx="2" fill="#f4efe4"/><path d="M${i} ${b-46}L${i+4.5} ${b-54}L${i+9} ${b-46}Z" fill="#f4efe4"/>`;
  const tx=x+w*.68,ty=b-14,ts=Math.min(1,h/150);
  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="url(#grass)"/>${f}<rect x="${x+6}" y="${b-36}" width="${w-12}" height="4" fill="#e3dccd"/><rect x="${x+6}" y="${b-22}" width="${w-12}" height="4" fill="#e3dccd"/>
  <g transform="translate(${tx} ${ty}) scale(${ts})"><rect x="-7" y="-70" width="14" height="70" rx="4" fill="#7a5c45"/><circle cx="0" cy="-96" r="38" fill="#2f6b3e"/><circle cx="-26" cy="-78" r="26" fill="#3f7a4a"/><circle cx="24" cy="-80" r="28" fill="#3f7a4a"/><circle cx="-8" cy="-110" r="22" fill="#5a9a5e"/><circle cx="14" cy="-104" r="9" fill="#e86a4a"/><circle cx="-20" cy="-88" r="7" fill="#e86a4a"/></g>
  ${[0,1,2,3,4,5].map(i=>{const fx=x+20+i*Math.min(26,w/12),c=['#f2b705','#e86a4a','#fff','#c07ad6','#f2b705','#e86a4a'][i];return `<path d="M${fx} ${b-4}V${b-20}" stroke="#2f6b3e" stroke-width="3"/><circle cx="${fx}" cy="${b-22}" r="6" fill="${c}"/><circle cx="${fx}" cy="${b-22}" r="2.5" fill="#7a5c45"/>`}).join('')}`}
+const ffs=pts=>pts.map(([x,y],i)=>`<circle class="ff" cx="${x}" cy="${y}" r="7" fill="url(#ffg)" style="animation-delay:${(i*.9)%4}s;animation-duration:${4+i%3}s"/>`).join('');
+function stars(W,maxY,n){let s=7,o='';for(let i=0;i<n;i++){s=s*16807%2147483647;const x=s%W;s=s*16807%2147483647;const y=8+s%maxY;o+=`<circle cx="${x}" cy="${y}" r="${i%3?1.4:2.3}" fill="#fff" opacity="${i%2?.45:.8}"/>`}return o}
+/* geniş ekran dekoru: tepeler, şehir silueti, sokak lambası, ağaçlar */
+function wideDeco(W,H,gy){let city='';let s=11;for(let x=0;x<250;x+=28){s=s*16807%2147483647;const h=70+s%90;city+=`<rect x="${x}" y="${gy-h}" width="24" height="${h}" fill="#10303d"/>`;for(let wy=gy-h+10;wy<gy-14;wy+=16){s=s*16807%2147483647;if(s%3===0)city+=`<rect x="${x+8}" y="${wy}" width="6" height="7" fill="#ffd77a" opacity=".55"/>`}}
+ return `<path d="M0 ${gy-40}Q170 ${gy-110} 360 ${gy-50}T740 ${gy-60}T1060 ${gy-80}T${W} ${gy-46}V${H}H0Z" fill="#143846"/>${city}
+ ${tree(1170,gy,1.05,true)}${tree(1095,gy,.75,true)}
+ <path d="M150 ${gy-150}L96 ${gy}H204Z" fill="url(#cone)"/>
+ <rect x="146" y="${gy-158}" width="8" height="158" rx="3" fill="#0b2531"/><path d="M134 ${gy-158}H166L158 ${gy-174}H142Z" fill="#0b2531"/><circle cx="150" cy="${gy-154}" r="6" fill="#fff1c2"/>
+ <rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="#0d2a35"/><rect x="0" y="${gy}" width="${W}" height="4" fill="#2f6b3e"/>`}
 function house(){
- const el=$('#house');lay=el.clientWidth&&el.clientWidth<560?'m':'d';el.classList.toggle('mob',lay==='m');
- const L=LAY[lay],[W,H]=L.vb,fs=L.fs,n=k=>vis().filter(p=>p.od.includes(k)).length,[wx,wy,ww,wh]=L.walls;
+ const el=$('#house'),cw=el.parentElement.clientWidth||900;lay=cw<560?'m':cw<980?'d':'w';
+ el.classList.toggle('mob',lay==='m');el.classList.toggle('wide',lay==='w');
+ const wide=lay==='w',L=LAY[wide?'d':lay],[W,H]=wide?[1240,540]:L.vb,fs=L.fs,n=k=>vis().filter(p=>p.od.includes(k)).length,[wx,wy,ww,wh]=L.walls;
+ const sh=wide?[220,50]:[0,0],moon=wide?[1140,74]:L.moon;
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Kesitli ev çizimi">
- <defs><linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc48f"/><stop offset="1" stop-color="#5a9a5e"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient><linearGradient id="roofg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0603f"/><stop offset="1" stop-color="#a8432c"/></linearGradient></defs>
- <circle cx="${L.moon[0]}" cy="${L.moon[1]}" r="20" fill="#fff3c4"/><circle cx="${L.moon[0]+9}" cy="${L.moon[1]-6}" r="17" fill="#1f4e5f"/>
- ${L.stars.map(([sx,sy],i)=>`<circle cx="${sx}" cy="${sy}" r="${i%2?1.8:2.6}" fill="#fff" opacity=".7"/>`).join('')}
- <ellipse cx="${W/2}" cy="${L.ground+18}" rx="${W*.62}" ry="40" fill="#163a47"/>
+ <defs><linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc48f"/><stop offset="1" stop-color="#5a9a5e"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient><radialGradient id="ffg"><stop offset="0" stop-color="#fff7b0"/><stop offset=".35" stop-color="#f2e25a" stop-opacity=".9"/><stop offset="1" stop-color="#f2e25a" stop-opacity="0"/></radialGradient><radialGradient id="moong"><stop offset=".45" stop-color="#fff3c4" stop-opacity=".35"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".4"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient><linearGradient id="roofg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0603f"/><stop offset="1" stop-color="#a8432c"/></linearGradient></defs>
+ <circle cx="${moon[0]}" cy="${moon[1]}" r="60" fill="url(#moong)"/><circle cx="${moon[0]}" cy="${moon[1]}" r="20" fill="#fff3c4"/><circle cx="${moon[0]+9}" cy="${moon[1]-6}" r="17" fill="#123545"/>
+ ${wide?stars(W,230,46):L.stars.map(([sx,sy],i)=>`<circle cx="${sx}" cy="${sy}" r="${i%2?1.8:2.6}" fill="#fff" opacity=".7"/>`).join('')}
+ ${wide?wideDeco(W,H,L.ground+sh[1]):`<ellipse cx="${W/2}" cy="${L.ground+18}" rx="${W*.62}" ry="40" fill="#163a47"/>`}
+ <g transform="translate(${sh[0]} ${sh[1]})">
  <rect x="${L.chim[0]}" y="${L.chim[1]}" width="${L.chim[2]}" height="${L.chim[3]}" fill="#8a3a26"/><rect x="${L.chim[0]-4}" y="${L.chim[1]-8}" width="${L.chim[2]+8}" height="10" rx="2" fill="#6e2e1e"/>
  <path d="${L.roof}" fill="url(#roofg)"/><path d="${L.roof}" fill="none" stroke="#6e2e1e" stroke-width="6" stroke-linejoin="round"/>
  <rect x="${wx-6}" y="${wy-6}" width="${ww+12}" height="${wh+12}" rx="4" fill="#16232a"/>
- ${L.rooms.map(([k,x,y,w,hh])=>{const isG=k==='bahce',label=(lay==='d'&&k==='kiler')?'Kiler':ROOMS[k].replace(' ve ',' / ');
+ ${L.rooms.map(([k,x,y,w,hh])=>{const isG=k==='bahce',label=(lay!=='m'&&k==='kiler')?'Kiler':ROOMS[k].replace(' ve ',' / ');
    return `<g class="room${S.room===k?' on':''}" data-room="${k}" tabindex="0" role="button" aria-pressed="${S.room===k}" aria-label="${ROOMS[k]}, ${n(k)} tür">
    ${isG?garden(x,y,w,hh):`<rect x="${x+3}" y="${y+3}" width="${w-6}" height="${hh-6}" fill="${WALL[k]}"/><rect x="${x+3}" y="${y+hh-12}" width="${w-6}" height="9" fill="#c9a77f"/>${furn(k,x+3,y+3,w-6,hh-9,fs)}`}
    <rect class="hl" x="${x+3}" y="${y+3}" width="${w-6}" height="${hh-6}" rx="${isG?16:0}"/>
    ${pill(x+12,y+12,label,n(k),fs)}</g>`}).join('')}
+ <g pointer-events="none">${ffs(L.ff)}</g>
+ </g>
+ ${wide?`<g pointer-events="none">${ffs([[120,420],[190,380],[1060,330],[1150,300],[1210,410]])}</g>`:''}
  </svg>`;
  document.querySelectorAll('.room').forEach(r=>{const f=()=>setRoom(r.dataset.room);r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 }
-const houseRO=new ResizeObserver(()=>{const w=$('#house').clientWidth,nl=w&&w<560?'m':'d';if(nl!==lay)house()});houseRO.observe($('#house'));
+const houseRO=new ResizeObserver(()=>{const w=$('#house').parentElement.clientWidth,nl=w<560?'m':w<980?'d':'w';if(nl!==lay)house()});houseRO.observe($('#house').parentElement);
+
+/* ---------- liste ---------- */
 function chips(){$('#chips').innerHTML=[['',`Tüm odalar`],...Object.entries(ROOMS)].map(([k,v])=>`<button class="chip" data-r="${k}" aria-pressed="${(S.room||'')===k}">${v}</button>`).join('');document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setRoom(b.dataset.r||null))}
+const RK=[null,['Düşük risk','#3aa66a'],['Orta risk','#e0a400'],['Yüksek risk','#d0482c']];
 function grid(){
  const q=S.q.toLocaleLowerCase('tr');
  const L=vis().filter(p=>(!S.room||p.od.includes(S.room))&&(!q||(p.ad+' '+p.lat+' '+p.oz).toLocaleLowerCase('tr').includes(q)));
- const rk=['','Düşük risk','Orta risk','Yüksek risk'];
- $('#count').textContent=`${L.length} tür${S.room?' · '+ROOMS[S.room]:''}`;
- $('#grid').innerHTML=L.length?L.map(p=>`<button class="card" data-id="${p.id}"><div class="pic">${bug(p.t,p.c)}</div><div class="cb"><h3>${esc(p.ad)}</h3><span class="lat">${esc(p.lat)}</span><p>${esc(p.oz)}</p><div class="tags"><span class="risk r${p.r}">${rk[p.r]}</span>${p.od.slice(0,3).map(o=>`<span class="tag">${ROOMS[o]}</span>`).join('')}</div></div></button>`).join(''):`<div class="empty">Bu seçimle eşleşen tür yok. Aramayı temizle ya da başka bir oda seç.</div>`;
+ $('#count').textContent=`${L.length} tür gösteriliyor${S.room?' · '+ROOMS[S.room]:''}`;
+ $('#grid').innerHTML=L.length?L.map(p=>`<button class="card" data-id="${esc(p.id)}" style="--c:${esc(p.c)}"><span class="rk"><i style="background:${RK[p.r][1]}"></i>${RK[p.r][0]}</span><div class="pic">${bug(p.t,p.c)}</div><div class="cb"><h3>${esc(p.ad)}</h3><span class="lat">${esc(p.lat)}</span><p>${esc(p.oz)}</p><div class="tags">${p.od.slice(0,3).map(o=>`<span class="tag">${ROOMS[o]}</span>`).join('')}</div><span class="more">Tanı ve mücadele →</span></div></button>`).join(''):`<div class="empty">Bu seçimle eşleşen tür yok. Aramayı temizle ya da başka bir oda seç.</div>`;
  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>open(c.dataset.id));
 }
 function setRoom(r){S.room=S.room===r?null:r;house();chips();grid()}
+function stats(){const dg=P.reduce((a,p)=>a+(p.dog||[]).length,0);$('#stats').innerHTML=[[P.length,'tür'],[dg,'doğal yöntem'],[Object.keys(ROOMS).length,'oda ve alan']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}
+
+/* ---------- detay ---------- */
 const SAFE=`<details class="safe"><summary>Kimyasal ürünü güvenle uygulamak: 8 adım</summary><ol>
 <li><b>Etiketi baştan sona oku.</b> Ambalajda "profesyonel kullanım içindir" yazıyorsa uygulamayı ilaçlama firmasına bırak.</li>
 <li><b>Ruhsatı kontrol et.</b> Etiketteki karekodu telefonla okut; ruhsat bilgisi açılmalı.</li>
@@ -262,26 +317,45 @@ const SAFE=`<details class="safe"><summary>Kimyasal ürünü güvenle uygulamak:
 </ol></details>`;
 const KB={kanitli:['Kanıtlı','b-ok'],kismen:['Kısmen etkili','b-mid'],sinirli:['Kanıtı sınırlı','b-low'],efsane:['Efsane: işe yaramıyor','b-no']};
 const natHTML=L=>`<p class="legend">Rozetler, üniversite yayınları ve bilimsel çalışmalara göre yöntemin ne kadar işe yaradığını gösterir.</p><div class="nat">${L.map(x=>typeof x==='string'?`<div class="nc"><p>${esc(x)}</p></div>`:`<div class="nc ${x.k==='efsane'?'myth':''}"><div class="nh"><h4>${esc(x.ad)}</h4><span class="badge ${KB[x.k][1]}">${KB[x.k][0]}</span></div>${x.tarif?`<p class="tarif"><b>Tarif:</b> ${esc(x.tarif)}</p>`:''}<p>${esc(x.uyg)}</p>${x.not?`<p class="nnot">⚠ ${esc(x.not)}</p>`:''}</div>`).join('')}</div>`;
-let last=null,showAll=false;try{showAll=localStorage.getItem('bocek-foto')==='1'}catch(e){}
-const photo=p=>p.foto?`<figure class="real${showAll?' shown':''}" id="real" style="margin-inline:0"><img class="amb" src="${esc(p.foto)}" alt="" aria-hidden="true"><img class="main" src="${esc(p.foto)}" alt="${esc(p.ad)}, gerçek fotoğraf"><span class="zoom">Büyütmek için dokun</span><div class="veil"><span>Gerçek fotoğraf, yakın çekim</span><button id="reveal" type="button">Fotoğrafı göster</button></div></figure>${p.fotoKaynak?`<p class="credit">Fotoğraf: <a href="${esc(p.fotoLink||'#')}">${esc(p.fotoKaynak)}</a>${p.lisans?', '+(p.lisansLink?`<a href="${esc(p.lisansLink)}">${esc(p.lisans)}</a>`:esc(p.lisans)):''}, Wikimedia Commons</p>`:''}<label class="pref"><input type="checkbox" id="pref"${showAll?' checked':''}> Gerçek fotoğrafları hep açık göster</label>`:`<div class="real"><p class="noph">Gerçek fotoğraf henüz eklenmedi.</p></div>`;
-function open(id){const p=P.find(x=>x.id===id);last=document.activeElement;
+const creditHTML=p=>p.fotoKaynak?`Fotoğraf: <a href="${esc(p.fotoLink||'#')}">${esc(p.fotoKaynak)}</a>${p.lisans?', '+(p.lisansLink?`<a href="${esc(p.lisansLink)}">${esc(p.lisans)}</a>`:esc(p.lisans)):''}, Wikimedia Commons`:'';
+const ZI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+const photo=p=>p.foto?`<figure class="real" id="real" role="button" tabindex="0" aria-label="Fotoğrafı tam ekran büyüt"><img class="amb" src="${esc(p.foto)}" alt="" aria-hidden="true"><img class="main" src="${esc(p.foto)}" alt="${esc(p.ad)}, gerçek fotoğraf"><span class="zoom">${ZI}Büyüt</span></figure>${p.fotoKaynak?`<p class="credit">${creditHTML(p)}</p>`:''}`:`<div class="real"><p class="noph">Gerçek fotoğraf henüz eklenmedi.</p></div>`;
+let last=null,cur=null;
+function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
+function open(id){const p=P.find(x=>x.id===id);if(!p)return;cur=p;last=document.activeElement;
  const T=[['fiz','Fiziksel'],['dog','Doğal ve ev yapımı'],['kim','Kimyasal (uzman önerili)']];
- $('#panel').innerHTML=`<div class="ph"><div class="pic">${bug(p.t,p.c)}</div><div><h2 id="dname">${esc(p.ad)}</h2><span class="lat">${esc(p.lat)}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>${photo(p)}
- <div class="facts"><div class="fact"><b>Nerede yaşar</b>${esc(p.ner)}</div><div class="fact"><b>Nasıl anlarsın</b>${esc(p.bel)}</div></div>
- <div class="tabs" role="tablist">${T.map(([k,v],i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${i===0}">${v}</button>`).join('')}</div>
- <div class="tp" id="tp"></div><div class="pro"><b>Ne zaman uzman çağırmalı?</b> ${esc(p.pro)}</div>`;
+ $('#panel').innerHTML=`<div class="ph"><div class="pic" style="--c:${esc(p.c)}">${bug(p.t,p.c)}</div><div><h2 id="dname">${esc(p.ad)}</h2><span class="lat">${esc(p.lat)}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>
+ <div class="pgrid"><div class="pl">${photo(p)}<div class="facts"><div class="fact"><b>Nerede yaşar</b>${esc(p.ner)}</div><div class="fact"><b>Nasıl anlarsın</b>${esc(p.bel)}</div></div></div>
+ <div class="pr"><div class="tabs" role="tablist">${T.map(([k,v],i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${i===0}">${v}</button>`).join('')}</div>
+ <div class="tp" id="tp"></div><div class="pro"><b>Ne zaman uzman çağırmalı?</b> ${esc(p.pro)}</div></div></div>`;
  const show=k=>{document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));$('#tp').innerHTML=(k==='kim'?`<p class="warn">Etiketteki dozu aşma, ruhsatsız ürün kullanma. Satın almadan önce etiketteki karekodu okutarak ürünün Sağlık Bakanlığı ruhsatını kontrol et. Etken madde adları bilgi amaçlıdır; marka önerisi değildir.</p>${SAFE}`:k==='dog'?`<p class="warn">"Doğal" her zaman zararsız demek değildir; karışımları çocuk ve hayvanlardan uzak tut.</p>`:'')+(k==='dog'?natHTML(p.dog):`<ul>${p[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)};
  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.k));show('fiz');
- $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#x').onclick=close;$('#x').focus();
- const rl=$('#real');if(rl)rl.onclick=()=>{if(!rl.classList.contains('shown')){rl.classList.add('shown');return}rl.classList.toggle('big');rl.querySelector('.zoom').textContent=rl.classList.contains('big')?'Küçültmek için dokun':'Büyütmek için dokun'};
- const pf=$('#pref');if(pf)pf.onchange=()=>{showAll=pf.checked;try{localStorage.setItem('bocek-foto',showAll?'1':'0')}catch(e){}$('#real').classList.toggle('shown',showAll)};
+ $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#panel').scrollTop=0;lockScroll(true);$('#x').onclick=close;$('#x').focus({preventScroll:true});
+ const rl=$('#real');if(rl&&p.foto){rl.onclick=()=>openLB(p);rl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB(p)}}}
 }
-function close(){$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true');last&&last.focus()}
+function close(){$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true');lockScroll(false);last&&last.focus({preventScroll:true})}
+
+/* ---------- tam ekran fotoğraf ---------- */
+function openLB(p){const lb=$('#lb');
+ lb.innerHTML=`<div class="lbbar"><p>${creditHTML(p)}</p><button class="lbbtn" id="lbz" type="button">Yakınlaştır</button><button class="lbbtn" id="lbx" type="button" aria-label="Kapat">×</button></div><div class="lbload" id="lbl">Yüksek çözünürlüklü fotoğraf yükleniyor…</div><div class="lbs" id="lbs"><img id="lbi" alt="${esc(p.ad)}, büyük fotoğraf"></div><span class="lbhelp" id="lbh">Yakınlaştırmak için fotoğrafa dokun</span>`;
+ const s=$('#lbs'),i=$('#lbi');let z=false;
+ i.onload=()=>{$('#lbl').remove()};i.src=p.fotoBuyuk||p.foto;
+ const set=(on,cx,cy)=>{z=on;const r=s.getBoundingClientRect(),ir=i.getBoundingClientRect();
+  const fx=cx!=null&&ir.width?(cx-ir.left)/ir.width:.5,fy=cy!=null&&ir.height?(cy-ir.top)/ir.height:.5;
+  s.classList.toggle('z',z);
+  if(z){const nat=i.naturalWidth||2400,base=Math.min(r.width,r.height*(i.naturalWidth/i.naturalHeight||1));i.style.width=Math.min(nat,Math.max(base*2.5,r.width))+'px';requestAnimationFrame(()=>{s.scrollLeft=i.offsetWidth*fx-r.width/2;s.scrollTop=i.offsetHeight*fy-r.height/2})}
+  else i.style.width='';
+  $('#lbz').textContent=z?'Uzaklaştır':'Yakınlaştır';$('#lbh').textContent=z?'Kaydırarak gez, uzaklaşmak için dokun':'Yakınlaştırmak için fotoğrafa dokun'};
+ i.onclick=e=>set(!z,e.clientX,e.clientY);$('#lbz').onclick=()=>set(!z);$('#lbx').onclick=closeLB;
+ lb.classList.add('open');$('#lbx').focus({preventScroll:true});
+}
+function closeLB(){const lb=$('#lb');lb.classList.remove('open');lb.innerHTML='';const r=$('#real');r&&r.focus({preventScroll:true})}
+
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')close()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#lb').classList.contains('open'))closeLB();else if($('#sheet').classList.contains('open'))close()});
 document.querySelectorAll('.loc button').forEach(b=>b.onclick=()=>{S.loc=b.dataset.loc;document.querySelectorAll('.loc button').forEach(x=>x.setAttribute('aria-pressed',x===b));house();grid()});
 $('#q').oninput=e=>{S.q=e.target.value;grid()};
-house();chips();grid();
+stats();house();chips();grid();
 }
 </script>
 </body>
