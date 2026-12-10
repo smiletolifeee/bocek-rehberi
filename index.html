@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evdeki Böcekler Rehberi</title>
+<meta name="claude:search" content="Evlerde, apartmanlarda, villalarda ve otellerde görülen böcek türlerini tanıtan etkileşimli bir rehber prototipi. Kesitli bir ev çiziminde odaya tıklayarak o odada yaşayan türleri süzer, her tür için belirtileri ve fiziksel, doğal ve kimyasal mücadele yöntemlerini sekmelerde okursunuz. Sade, tiksindirmeyen çizimlerle bir saha rehberi kataloğu gibi görünür.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: sakin, güven veren, bilgilendirici; tiksindirmeyen
+   IDEA bir saha rehberi kataloğu + evin kesit çizimi (hangi odada ne yaşar)
+   PICTURE tıklanabilir kesitli ev; her odada tür sayısı rozeti
+   COLOUR petrol mavisi zemin bandı, kum rengi duvarlar, uyarı sarısı vurgu
+   TYPE Figtree 800 başlık + Figtree metin
+   LAYOUT üstte başlık + konum seçici, altında tam genişlik ev; sonra oda çipleri, arama, kart ızgarası; detay alttan açılan panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1e);--ink:light-dark(#16232a,#e8eef0);--mut:light-dark(#566870,#9fb2b8);--pet:light-dark(#1f4e5f,#16394a);--pet2:light-dark(#2b6377,#1f4b5e);--sand:light-dark(#efe2c6,#3a3326);--sand2:light-dark(#e2cfa6,#4a4130);--acc:#f2b705;--line:light-dark(#d9e1e3,#26363d);--card:light-dark(#f6f8f8,#152429);--red:light-dark(#b3361f,#ff8a70);--ok:light-dark(#2d7a4f,#7fd1a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pet);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+.hd h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.hd p{margin:10px 0 0;color:#d6e6ea;max-width:56ch}
+.loc{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.loc button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8fb6c2;background:transparent;color:#fff;font-weight:600}
+.loc button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#16232a}
+.house{position:relative;aspect-ratio:800/430;max-height:520px;margin:0 auto}
+.house svg{width:100%;height:100%;display:block}
+.room{cursor:pointer}
+.room rect.bg{transition:fill .2s}
+.room:hover rect.bg,.room.on rect.bg{fill:var(--acc)}
+.room:focus-visible{outline:none}
+.room:focus-visible rect.bg{stroke:var(--acc);stroke-width:6}
+.hint{margin:12px 0 0;color:#cfe1e6;font-size:14px}
+@media(max-width:700px){.hd{grid-template-columns:1fr}.loc{justify-content:flex-start}}
+</style>
+<header class="top band">
+ <div class="wrap">
+  <div class="hd">
+   <div>
+    <h1>Evdeki böcekler rehberi</h1>
+    <p>Evinde, apartmanında, villanda ya da otel odanda karşına çıkabilecek türleri tanı; nerede yaşadıklarını, belirtilerini ve nasıl mücadele edileceğini öğren.</p>
+   </div>
+   <div class="loc" role="group" aria-label="Yaşam alanı">
+    <button data-loc="konut" aria-pressed="true">Ev ve apartman</button>
+    <button data-loc="villa" aria-pressed="false">Villa ve bahçe</button>
+    <button data-loc="otel" aria-pressed="false">Otel</button>
+   </div>
+  </div>
+  <div class="house" id="house"></div>
+  <p class="hint">Bir odaya dokun, o odada görülen türler aşağıda listelensin.</p>
+ </div>
+</header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 420px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}
+.search{flex:0 1 280px;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Figtree,sans-serif}
+.count{color:var(--mut);font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.pic{background:var(--sand);aspect-ratio:4/3;display:grid;place-items:center}
+.pic svg{width:72%;height:auto}
+.cb{padding:14px 16px 16px;display:grid;gap:6px}
+.cb h3{font-size:20px}
+.lat{font-style:italic;color:var(--mut);font-size:14px}
+.cb p{margin:0;font-size:15px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.risk{font-size:13px;font-weight:600;white-space:nowrap}
+.r1{color:var(--ok)}.r2{color:#b07d00}.r3{color:var(--red)}
+.empty{padding:40px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:18px}
+</style>
+<main class="band">
+ <div class="wrap">
+  <div class="tools">
+   <div class="chips" id="chips" role="group" aria-label="Oda"></div>
+   <input class="search" id="q" type="search" placeholder="Tür ara: karınca, güve…" aria-label="Tür ara">
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+ </div>
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgb(10 20 25/.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:min(900px,100%);max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:22px max(4vw,16px) 32px}
+.ph{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center}
+.ph .pic{border-radius:16px}
+.ph h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:22px;align-self:start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.fact{background:var(--card);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.tabs{display:flex;gap:6px;border-bottom:1.5px solid var(--line);overflow-x:auto}
+.tab{min-height:44px;padding:8px 14px;border:0;background:none;font-weight:600;border-bottom:3px solid transparent;flex:none}
+.tab[aria-selected=true]{border-color:var(--acc)}
+.tp ul{padding-left:20px;margin:14px 0}
+.tp li{margin:8px 0}
+.warn{background:light-dark(#fff4d1,#3a3010);border-radius:12px;padding:10px 14px;font-size:15px}
+.safe{margin:14px 0;border:1.5px solid var(--line);border-radius:14px;padding:4px 14px;background:var(--card)}
+.safe summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.safe ol{padding-left:22px;margin:4px 0 12px}
+.safe li{margin:8px 0}
+.pro{margin-top:14px;padding:12px 14px;border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
+.real{margin:18px 0 0;border-radius:16px;overflow:hidden;position:relative;background:#141b1e;aspect-ratio:16/10;display:grid;place-items:center;cursor:zoom-in}
+.real.big{aspect-ratio:auto;height:min(82vh,900px);cursor:zoom-out}
+.amb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.25)}
+.real::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgb(0 0 0/.35));pointer-events:none}
+.main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;filter:blur(18px)}
+.real.shown .main{filter:drop-shadow(0 12px 24px rgb(0 0 0/.5))}
+.zoom{position:absolute;right:10px;bottom:10px;z-index:1;font-size:13px;font-weight:600;color:#fff;background:rgb(0 0 0/.45);padding:4px 10px;border-radius:999px;display:none}
+.real.shown .zoom{display:block}
+@media(max-width:600px){.real{aspect-ratio:4/3}.main{padding:8px}}
+.veil{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:10px;background:rgb(10 20 25/.35);color:#fff;text-align:center;padding:16px;font-weight:600}
+.real.shown .veil{display:none}
+.veil button{min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--acc);color:#16232a;font-weight:700}
+.credit{font-size:13px;color:var(--mut);margin:6px 0 0}
+.credit a{color:inherit}
+.noph{color:var(--mut);padding:20px;text-align:center;font-size:15px;margin:0}
+.pref{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:6px;min-height:44px}
+.pref input{width:20px;height:20px}
+@media(max-width:600px){.ph{grid-template-columns:90px minmax(0,1fr) auto;gap:12px}}
+</style>
+<div class="sheet" id="sheet" aria-hidden="true">
+ <div class="panel" role="dialog" aria-modal="true" aria-labelledby="dname" id="panel"></div>
+</div>
+
+<style>
+.foot{background:var(--sand);font-size:15px}
+.foot p{margin:0 0 8px;max-width:80ch}
+</style>
+<footer class="foot band">
+ <div class="wrap">
+  <p><b>Güvenlik notu:</b> Bilgiler genel rehber niteliğindedir. Kimyasal ürünlerde yalnızca Sağlık Bakanlığı ruhsatlı biyosidal ürünleri kullanın, etiketi okuyun; çocuk ve evcil hayvanları uzak tutun. Doğal karışımlar da (ör. borik asit) yutulursa zararlıdır.</p>
+  <p>Zehirlenme şüphesinde Ulusal Zehir Danışma Merkezi: <b>114</b> · Acil: <b>112</b></p>
+  <p style="color:var(--mut)">Prototip sürüm 0.4 — içerik taslaktır; gerçek fotoğraflar Wikimedia Commons'tan, lisansları detay ekranında belirtilmiştir, uzman onayından geçirilecektir.</p>
+ </div>
+</footer>
+
+<script src="data/turler.js"></script>
+<script>
+{
+const ROOMS={mutfak:'Mutfak',banyo:'Banyo',yatak:'Yatak odası',salon:'Salon',kiler:'Kiler ve dolap',bahce:'Bahçe ve balkon'};
+const P=window.TURLER||[];
+const S={loc:'konut',room:null,q:''};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function legs(cx,cy,n,len,spread,col){let o='';for(let i=0;i<n;i++){const y=cy-spread+i*(2*spread/(n-1));for(const s of[-1,1]){const x1=cx+s*10,x2=cx+s*(10+len*.6),y2=y+(i-1)*8,x3=cx+s*(10+len),y3=y2+10;o+=`<path d="M${x1} ${y}L${x2} ${y2}L${x3} ${y3}" stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}}return o}
+function bug(t,c){
+ const d='#2a211b',sh='<ellipse cx="60" cy="108" rx="34" ry="6" fill="#000" opacity=".12"/>',hl='rgba(255,255,255,.35)';let g='';
+ if(t==='roach')g=legs(60,64,3,30,18,d)+`<path d="M52 30Q40 10 28 6M68 30Q80 10 92 6" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="60" cy="66" rx="20" ry="34" fill="${c}"/><ellipse cx="60" cy="36" rx="12" ry="8" fill="#d9a066"/><path d="M60 42V98" stroke="${d}" stroke-opacity=".35" stroke-width="2"/><ellipse cx="52" cy="58" rx="5" ry="18" fill="${hl}"/>`;
+ else if(t==='ant')g=legs(60,62,3,28,12,d)+`<path d="M54 30L44 18L36 22M66 30L76 18L84 22" stroke="${d}" stroke-width="2.5" fill="none"/><circle cx="60" cy="34" r="10" fill="${c}"/><ellipse cx="60" cy="58" rx="8" ry="12" fill="${c}"/><ellipse cx="60" cy="86" rx="15" ry="18" fill="${c}"/><ellipse cx="55" cy="82" rx="4" ry="9" fill="${hl}"/>`;
+ else if(t==='bedbug')g=legs(60,64,3,24,16,d)+`<path d="M55 34L48 24M65 34L72 24" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="60" cy="68" rx="26" ry="28" fill="${c}"/><ellipse cx="60" cy="38" rx="10" ry="7" fill="${c}"/>${[56,66,76,86].map(y=>`<path d="M${40} ${y}Q60 ${y+4} 80 ${y}" stroke="${d}" stroke-opacity=".3" stroke-width="2" fill="none"/>`).join('')}<ellipse cx="50" cy="60" rx="6" ry="12" fill="${hl}"/>`;
+ else if(t==='silver')g=legs(60,48,3,18,10,d)+`<path d="M55 20L44 6M65 20L76 6M56 96L46 114M60 98V116M64 96L74 114" stroke="${d}" stroke-width="2" fill="none"/><path d="M60 18C76 22 76 44 70 70C66 86 62 96 60 98C58 96 54 86 50 70C44 44 44 22 60 18Z" fill="${c}"/>${[34,44,54,64,74].map(y=>`<path d="M49 ${y}Q60 ${y+4} 71 ${y}" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>`).join('')}`;
+ else if(t==='moth')g=`<path d="M56 30L46 16M64 30L74 16" stroke="${d}" stroke-width="2" fill="none"/><path d="M60 38L14 78Q22 94 56 86Z" fill="${c}"/><path d="M60 38L106 78Q98 94 64 86Z" fill="${c}"/><path d="M60 40L26 74M60 40L94 74" stroke="${d}" stroke-opacity=".2" stroke-width="2"/><ellipse cx="60" cy="62" rx="6" ry="28" fill="#8a7450"/><circle cx="60" cy="34" r="6" fill="#8a7450"/>`;
+ else if(t==='mosquito')g=legs(60,60,3,46,6,d)+`<path d="M60 30V14" stroke="${d}" stroke-width="2"/><ellipse cx="44" cy="52" rx="20" ry="7" transform="rotate(-25 44 52)" fill="#cfd8dc" opacity=".8"/><ellipse cx="76" cy="52" rx="20" ry="7" transform="rotate(25 76 52)" fill="#cfd8dc" opacity=".8"/><ellipse cx="60" cy="72" rx="5" ry="22" fill="${c}"/><circle cx="60" cy="34" r="6" fill="${c}"/>`;
+ else if(t==='flea')g=`<path d="M48 78L30 92L22 108M74 78L92 92L100 108M54 82L46 100M66 82L74 100" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="62" rx="22" ry="30" fill="${c}"/><ellipse cx="60" cy="34" rx="9" ry="7" fill="${c}"/><ellipse cx="52" cy="56" rx="5" ry="14" fill="${hl}"/>`;
+ else if(t==='spider'){for(let i=0;i<4;i++)for(const s of[-1,1]){const y=50+i*7;g+=`<path d="M${60+s*8} ${y}Q${60+s*34} ${y-24+i*10} ${60+s*48} ${y+16+i*6}" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/>`}g+=`<circle cx="60" cy="52" r="12" fill="${c}"/><ellipse cx="60" cy="80" rx="18" ry="20" fill="${c}"/><ellipse cx="54" cy="76" rx="5" ry="9" fill="${hl}"/>`}
+ else if(t==='fly')g=legs(60,70,3,24,10,d)+`<ellipse cx="38" cy="56" rx="24" ry="12" transform="rotate(-30 38 56)" fill="#dfe7ea" opacity=".85"/><ellipse cx="82" cy="56" rx="24" ry="12" transform="rotate(30 82 56)" fill="#dfe7ea" opacity=".85"/><ellipse cx="60" cy="72" rx="15" ry="22" fill="${c}"/><circle cx="60" cy="42" r="12" fill="${c}"/><circle cx="52" cy="40" r="6" fill="#a8432c"/><circle cx="68" cy="40" r="6" fill="#a8432c"/>`;
+ return `<svg viewBox="0 0 120 120" aria-hidden="true">${sh}${g}</svg>`;
+}
+const vis=()=>P.filter(p=>p.loc.includes(S.loc));
+function house(){
+ const box=[['yatak',90,120,300,130],['banyo',390,120,170,130],['salon',90,250,220,150],['mutfak',310,250,140,150],['kiler',450,250,110,150],['bahce',590,250,190,150]];
+ const n=k=>vis().filter(p=>p.od.includes(k)).length;
+ $('#house').innerHTML=`<svg viewBox="0 0 800 430" role="group" aria-label="Kesitli ev çizimi">
+ <path d="M70 122L325 30L580 122Z" fill="#c2563a"/><path d="M325 30L580 122H560L325 44Z" fill="#000" opacity=".15"/>
+ <rect x="0" y="400" width="800" height="30" fill="#3f7a4a"/><path d="M600 400Q620 300 650 400M700 400Q730 320 760 400" fill="#5a9a5e"/>
+ <rect x="80" y="118" width="490" height="286" fill="#f3e7cc" stroke="#16232a" stroke-width="6"/>
+ ${box.map(([k,x,y,w,h])=>`<g class="room${S.room===k?' on':''}" data-room="${k}" tabindex="0" role="button" aria-label="${ROOMS[k]}, ${n(k)} tür"><rect class="bg" x="${x}" y="${y}" width="${w-(k==='bahce'?0:10)}" height="${h-8}" rx="${k==='bahce'?16:0}" fill="${k==='bahce'?'#8fc49a':'#efe2c6'}" stroke="${k==='bahce'?'none':'#d4c29b'}" stroke-width="2"/>${furn(k,x,y,w,h)}<text x="${x+14}" y="${y+36}" font-size="26" font-weight="800" fill="#16232a">${ROOMS[k].replace(' ve ',' / ')}</text><circle cx="${x+w-(k==='bahce'?30:40)}" cy="${y+30}" r="20" fill="#16232a"/><text x="${x+w-(k==='bahce'?30:40)}" y="${y+39}" font-size="24" font-weight="800" fill="#f2b705" text-anchor="middle">${n(k)}</text></g>`).join('')}
+ </svg>`;
+ document.querySelectorAll('.room').forEach(r=>{const f=()=>setRoom(r.dataset.room);r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+}
+function furn(k,x,y,w,h){const b=y+h-10,f='#c9b48a',f2='#a8946b';
+ if(k==='yatak')return `<rect x="${x+30}" y="${b-50}" width="150" height="40" rx="6" fill="#fff"/><rect x="${x+30}" y="${b-28}" width="150" height="18" fill="${f2}"/><rect x="${x+20}" y="${b-70}" width="14" height="60" fill="${f2}"/>`;
+ if(k==='banyo')return `<path d="M${x+20} ${b-40}H${x+130}V${b-24}Q${x+125} ${b-10} ${x+110} ${b-10}H${x+40}Q${x+25} ${b-10} ${x+20} ${b-24}Z" fill="#fff"/><rect x="${x+20}" y="${b-46}" width="110" height="8" fill="#cfd8dc"/>`;
+ if(k==='salon')return `<rect x="${x+20}" y="${b-46}" width="130" height="36" rx="10" fill="${f2}"/><rect x="${x+20}" y="${b-66}" width="130" height="26" rx="8" fill="${f}"/><rect x="${x+165}" y="${b-50}" width="24" height="40" fill="#5a9a5e" rx="12"/>`;
+ if(k==='mutfak')return `<rect x="${x+12}" y="${b-50}" width="110" height="40" fill="#fff"/><rect x="${x+12}" y="${b-56}" width="110" height="8" fill="${f2}"/><rect x="${x+20}" y="${b-110}" width="94" height="30" fill="${f}"/>`;
+ if(k==='kiler')return [0,1,2].map(i=>`<rect x="${x+12}" y="${b-30-i*32}" width="80" height="6" fill="${f2}"/><rect x="${x+18}" y="${b-50-i*32}" width="18" height="20" fill="#e2cfa6"/><rect x="${x+44}" y="${b-46-i*32}" width="14" height="16" fill="#fff"/>`).join('');
+ if(k==='bahce')return `<circle cx="${x+120}" cy="${b-60}" r="34" fill="#3f7a4a"/><rect x="${x+116}" y="${b-30}" width="8" height="20" fill="#7a5c45"/><rect x="${x+30}" y="${b-30}" width="30" height="20" fill="#c2563a"/>`;
+ return ''}
+function chips(){$('#chips').innerHTML=[['',`Tüm odalar`],...Object.entries(ROOMS)].map(([k,v])=>`<button class="chip" data-r="${k}" aria-pressed="${(S.room||'')===k}">${v}</button>`).join('');document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setRoom(b.dataset.r||null))}
+function grid(){
+ const q=S.q.toLocaleLowerCase('tr');
+ const L=vis().filter(p=>(!S.room||p.od.includes(S.room))&&(!q||(p.ad+' '+p.lat+' '+p.oz).toLocaleLowerCase('tr').includes(q)));
+ const rk=['','Düşük risk','Orta risk','Yüksek risk'];
+ $('#count').textContent=`${L.length} tür${S.room?' · '+ROOMS[S.room]:''}`;
+ $('#grid').innerHTML=L.length?L.map(p=>`<button class="card" data-id="${p.id}"><div class="pic">${bug(p.t,p.c)}</div><div class="cb"><h3>${esc(p.ad)}</h3><span class="lat">${esc(p.lat)}</span><p>${esc(p.oz)}</p><div class="tags"><span class="risk r${p.r}">${rk[p.r]}</span>${p.od.slice(0,3).map(o=>`<span class="tag">${ROOMS[o]}</span>`).join('')}</div></div></button>`).join(''):`<div class="empty">Bu seçimle eşleşen tür yok. Aramayı temizle ya da başka bir oda seç.</div>`;
+ document.querySelectorAll('.card').forEach(c=>c.onclick=()=>open(c.dataset.id));
+}
+function setRoom(r){S.room=S.room===r?null:r;house();chips();grid()}
+const SAFE=`<details class="safe"><summary>Kimyasal ürünü güvenle uygulamak: 8 adım</summary><ol>
+<li><b>Etiketi baştan sona oku.</b> Ambalajda "profesyonel kullanım içindir" yazıyorsa uygulamayı ilaçlama firmasına bırak.</li>
+<li><b>Ruhsatı kontrol et.</b> Etiketteki karekodu telefonla okut; ruhsat bilgisi açılmalı.</li>
+<li><b>Alanı hazırla.</b> Açıkta yiyecek, tabak bardak, oyuncak ve mama kabı bırakma. Akvaryumun üstünü kapat, pompasını kapat.</li>
+<li><b>Kendini koru.</b> Eldiven ve uzun kollu giysi giy. Sprey kullanıyorsan maske tak, gözüne ve yüzüne gelmemesine dikkat et.</li>
+<li><b>Sadece hedefe uygula.</b> Çatlak, köşe, lavabo altı gibi böceğin saklandığı noktalara uygula. Yatağa, yastığa, tezgâha ve çocuk oyun alanına uygulama.</li>
+<li><b>Bekle ve havalandır.</b> Çocukları ve evcil hayvanları etikette yazan süre boyunca uzak tut, sonra camları açıp havalandır.</li>
+<li><b>Doğru sakla.</b> Ürünü kendi kutusunda, çocukların ulaşamayacağı bir dolapta tut. Başka şişeye aktarma, iki ürünü birbirine karıştırma.</li>
+<li><b>Zehirlenme şüphesinde</b> 114'ü (Ulusal Zehir Danışma Merkezi) ara; hastaneye giderken ürünün etiketini yanına al.</li>
+</ol></details>`;
+let last=null,showAll=false;try{showAll=localStorage.getItem('bocek-foto')==='1'}catch(e){}
+const photo=p=>p.foto?`<figure class="real${showAll?' shown':''}" id="real" style="margin-inline:0"><img class="amb" src="${esc(p.foto)}" alt="" aria-hidden="true"><img class="main" src="${esc(p.foto)}" alt="${esc(p.ad)}, gerçek fotoğraf"><span class="zoom">Büyütmek için dokun</span><div class="veil"><span>Gerçek fotoğraf, yakın çekim</span><button id="reveal">Fotoğrafı göster</button></div></figure>${p.fotoKaynak?`<p class="credit">Fotoğraf: <a href="${esc(p.fotoLink||'#')}">${esc(p.fotoKaynak)}</a>${p.lisans?', '+(p.lisansLink?`<a href="${esc(p.lisansLink)}">${esc(p.lisans)}</a>`:esc(p.lisans)):''}, Wikimedia Commons</p>`:''}<label class="pref"><input type="checkbox" id="pref"${showAll?' checked':''}> Gerçek fotoğrafları hep açık göster</label>`:`<div class="real"><p class="noph">Gerçek fotoğraf henüz eklenmedi.</p></div>`;
+function open(id){const p=P.find(x=>x.id===id);last=document.activeElement;
+ const T=[['fiz','Fiziksel'],['dog','Doğal karışımlar'],['kim','Kimyasal (uzman önerili)']];
+ $('#panel').innerHTML=`<div class="ph"><div class="pic">${bug(p.t,p.c)}</div><div><h2 id="dname">${esc(p.ad)}</h2><span class="lat">${esc(p.lat)}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>${photo(p)}
+ <div class="facts"><div class="fact"><b>Nerede yaşar</b>${esc(p.ner)}</div><div class="fact"><b>Nasıl anlarsın</b>${esc(p.bel)}</div></div>
+ <div class="tabs" role="tablist">${T.map(([k,v],i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${i===0}">${v}</button>`).join('')}</div>
+ <div class="tp" id="tp"></div><div class="pro"><b>Ne zaman uzman çağırmalı?</b> ${esc(p.pro)}</div>`;
+ const show=k=>{document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));$('#tp').innerHTML=(k==='kim'?`<p class="warn">Etiketteki dozu aşma, ruhsatsız ürün kullanma. Satın almadan önce etiketteki karekodu okutarak ürünün Sağlık Bakanlığı ruhsatını kontrol et. Etken madde adları bilgi amaçlıdır; marka önerisi değildir.</p>${SAFE}`:k==='dog'?`<p class="warn">"Doğal" her zaman zararsız demek değildir; karışımları çocuk ve hayvanlardan uzak tut.</p>`:'')+`<ul>${p[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
+ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.k));show('fiz');
+ $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#x').onclick=close;$('#x').focus();
+ const rv=$('#reveal');if(rv)rv.onclick=e=>{e.stopPropagation();$('#real').classList.add('shown')};
+ const rl=$('#real');if(rl)rl.onclick=()=>{if(rl.classList.contains('shown')){rl.classList.toggle('big');rl.querySelector('.zoom').textContent=rl.classList.contains('big')?'Küçültmek için dokun':'Büyütmek için dokun'}};
+ const pf=$('#pref');if(pf)pf.onchange=()=>{showAll=pf.checked;try{localStorage.setItem('bocek-foto',showAll?'1':'0')}catch(e){}$('#real').classList.toggle('shown',showAll)};
+}
+function close(){$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true');last&&last.focus()}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.querySelectorAll('.loc button').forEach(b=>b.onclick=()=>{S.loc=b.dataset.loc;document.querySelectorAll('.loc button').forEach(x=>x.setAttribute('aria-pressed',x===b));house();grid()});
+$('#q').oninput=e=>{S.q=e.target.value;grid()};
+house();chips();grid();
+}
+</script>
+</body>
+</html>
