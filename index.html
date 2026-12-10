@@ -117,6 +117,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .tp ul{padding-left:20px;margin:14px 0}
 .tp li{margin:8px 0}
 .warn{background:light-dark(#fff4d1,#3a3010);border-radius:12px;padding:10px 14px;font-size:15px}
+.legend{font-size:14px;color:var(--mut);margin:12px 0 10px}
+.nat{display:grid;gap:12px;margin-bottom:14px}
+.nc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.nc.myth{border-style:dashed}
+.nh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.nh h4{margin:0;font-size:17px;line-height:1.25}
+.nc p{margin:6px 0 0;font-size:15px}
+.tarif{background:var(--bg);border-radius:10px;padding:8px 10px}
+.nnot{color:var(--red);font-size:14px!important}
+.badge{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-ok{background:light-dark(#dff3e6,#173d28);color:var(--ok)}
+.b-mid{background:light-dark(#fff1c9,#3a3010);color:light-dark(#8a6200,#f2c94c)}
+.b-low{background:light-dark(#e8eef0,#24343a);color:var(--mut)}
+.b-no{background:light-dark(#fbe3dd,#45201a);color:var(--red)}
 .safe{margin:14px 0;border:1.5px solid var(--line);border-radius:14px;padding:4px 14px;background:var(--card)}
 .safe summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .safe ol{padding-left:22px;margin:4px 0 12px}
@@ -154,7 +168,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
  <div class="wrap">
   <p><b>Güvenlik notu:</b> Bilgiler genel rehber niteliğindedir. Kimyasal ürünlerde yalnızca Sağlık Bakanlığı ruhsatlı biyosidal ürünleri kullanın, etiketi okuyun; çocuk ve evcil hayvanları uzak tutun. Doğal karışımlar da (ör. borik asit) yutulursa zararlıdır.</p>
   <p>Zehirlenme şüphesinde Ulusal Zehir Danışma Merkezi: <b>114</b> · Acil: <b>112</b></p>
-  <p style="color:var(--mut)">Prototip sürüm 0.5 — içerik taslaktır; gerçek fotoğraflar Wikimedia Commons'tan, lisansları detay ekranında belirtilmiştir, uzman onayından geçirilecektir.</p>
+  <p style="color:var(--mut)">Prototip sürüm 0.6 — içerik taslaktır; gerçek fotoğraflar Wikimedia Commons'tan, lisansları detay ekranında belirtilmiştir, uzman onayından geçirilecektir.</p>
  </div>
 </footer>
 
@@ -246,15 +260,17 @@ const SAFE=`<details class="safe"><summary>Kimyasal ürünü güvenle uygulamak:
 <li><b>Doğru sakla.</b> Ürünü kendi kutusunda, çocukların ulaşamayacağı bir dolapta tut. Başka şişeye aktarma, iki ürünü birbirine karıştırma.</li>
 <li><b>Zehirlenme şüphesinde</b> 114'ü (Ulusal Zehir Danışma Merkezi) ara; hastaneye giderken ürünün etiketini yanına al.</li>
 </ol></details>`;
+const KB={kanitli:['Kanıtlı','b-ok'],kismen:['Kısmen etkili','b-mid'],sinirli:['Kanıtı sınırlı','b-low'],efsane:['Efsane: işe yaramıyor','b-no']};
+const natHTML=L=>`<p class="legend">Rozetler, üniversite yayınları ve bilimsel çalışmalara göre yöntemin ne kadar işe yaradığını gösterir.</p><div class="nat">${L.map(x=>typeof x==='string'?`<div class="nc"><p>${esc(x)}</p></div>`:`<div class="nc ${x.k==='efsane'?'myth':''}"><div class="nh"><h4>${esc(x.ad)}</h4><span class="badge ${KB[x.k][1]}">${KB[x.k][0]}</span></div>${x.tarif?`<p class="tarif"><b>Tarif:</b> ${esc(x.tarif)}</p>`:''}<p>${esc(x.uyg)}</p>${x.not?`<p class="nnot">⚠ ${esc(x.not)}</p>`:''}</div>`).join('')}</div>`;
 let last=null,showAll=false;try{showAll=localStorage.getItem('bocek-foto')==='1'}catch(e){}
 const photo=p=>p.foto?`<figure class="real${showAll?' shown':''}" id="real" style="margin-inline:0"><img class="amb" src="${esc(p.foto)}" alt="" aria-hidden="true"><img class="main" src="${esc(p.foto)}" alt="${esc(p.ad)}, gerçek fotoğraf"><span class="zoom">Büyütmek için dokun</span><div class="veil"><span>Gerçek fotoğraf, yakın çekim</span><button id="reveal" type="button">Fotoğrafı göster</button></div></figure>${p.fotoKaynak?`<p class="credit">Fotoğraf: <a href="${esc(p.fotoLink||'#')}">${esc(p.fotoKaynak)}</a>${p.lisans?', '+(p.lisansLink?`<a href="${esc(p.lisansLink)}">${esc(p.lisans)}</a>`:esc(p.lisans)):''}, Wikimedia Commons</p>`:''}<label class="pref"><input type="checkbox" id="pref"${showAll?' checked':''}> Gerçek fotoğrafları hep açık göster</label>`:`<div class="real"><p class="noph">Gerçek fotoğraf henüz eklenmedi.</p></div>`;
 function open(id){const p=P.find(x=>x.id===id);last=document.activeElement;
- const T=[['fiz','Fiziksel'],['dog','Doğal karışımlar'],['kim','Kimyasal (uzman önerili)']];
+ const T=[['fiz','Fiziksel'],['dog','Doğal ve ev yapımı'],['kim','Kimyasal (uzman önerili)']];
  $('#panel').innerHTML=`<div class="ph"><div class="pic">${bug(p.t,p.c)}</div><div><h2 id="dname">${esc(p.ad)}</h2><span class="lat">${esc(p.lat)}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>${photo(p)}
  <div class="facts"><div class="fact"><b>Nerede yaşar</b>${esc(p.ner)}</div><div class="fact"><b>Nasıl anlarsın</b>${esc(p.bel)}</div></div>
  <div class="tabs" role="tablist">${T.map(([k,v],i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${i===0}">${v}</button>`).join('')}</div>
  <div class="tp" id="tp"></div><div class="pro"><b>Ne zaman uzman çağırmalı?</b> ${esc(p.pro)}</div>`;
- const show=k=>{document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));$('#tp').innerHTML=(k==='kim'?`<p class="warn">Etiketteki dozu aşma, ruhsatsız ürün kullanma. Satın almadan önce etiketteki karekodu okutarak ürünün Sağlık Bakanlığı ruhsatını kontrol et. Etken madde adları bilgi amaçlıdır; marka önerisi değildir.</p>${SAFE}`:k==='dog'?`<p class="warn">"Doğal" her zaman zararsız demek değildir; karışımları çocuk ve hayvanlardan uzak tut.</p>`:'')+`<ul>${p[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
+ const show=k=>{document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));$('#tp').innerHTML=(k==='kim'?`<p class="warn">Etiketteki dozu aşma, ruhsatsız ürün kullanma. Satın almadan önce etiketteki karekodu okutarak ürünün Sağlık Bakanlığı ruhsatını kontrol et. Etken madde adları bilgi amaçlıdır; marka önerisi değildir.</p>${SAFE}`:k==='dog'?`<p class="warn">"Doğal" her zaman zararsız demek değildir; karışımları çocuk ve hayvanlardan uzak tut.</p>`:'')+(k==='dog'?natHTML(p.dog):`<ul>${p[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)};
  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.k));show('fiz');
  $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#x').onclick=close;$('#x').focus();
  const rl=$('#real');if(rl)rl.onclick=()=>{if(!rl.classList.contains('shown')){rl.classList.add('shown');return}rl.classList.toggle('big');rl.querySelector('.zoom').textContent=rl.classList.contains('big')?'Küçültmek için dokun':'Büyütmek için dokun'};
