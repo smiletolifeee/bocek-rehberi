@@ -37,13 +37,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .loc{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .loc button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8fb6c2;background:transparent;color:#fff;font-weight:600}
 .loc button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#16232a}
-.house{position:relative;aspect-ratio:800/430;max-height:520px;margin:0 auto}
+.house{position:relative;aspect-ratio:820/470;max-height:540px;margin:0 auto}
 .house svg{width:100%;height:100%;display:block}
-.room{cursor:pointer}
-.room rect.bg{transition:fill .2s}
-.room:hover rect.bg,.room.on rect.bg{fill:var(--acc)}
-.room:focus-visible{outline:none}
-.room:focus-visible rect.bg{stroke:var(--acc);stroke-width:6}
+.room{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.room .hl{fill:transparent;stroke:transparent;stroke-width:5;transition:fill .15s}
+.room:hover .hl{fill:rgb(242 183 5/.14)}
+.room.on .hl{fill:rgb(242 183 5/.22);stroke:#f2b705}
+.room:focus{outline:none}
+.room:focus-visible .hl{stroke:#f2b705}
+.house.mob{aspect-ratio:400/640;max-height:none;max-width:520px}
 .hint{margin:12px 0 0;color:#cfe1e6;font-size:14px}
 @media(max-width:700px){.hd{grid-template-columns:1fr}.loc{justify-content:flex-start}}
 </style>
@@ -122,10 +124,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .pro{margin-top:14px;padding:12px 14px;border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
 .real{margin:18px 0 0;border-radius:16px;overflow:hidden;position:relative;background:#141b1e;aspect-ratio:16/10;display:grid;place-items:center;cursor:zoom-in}
 .real.big{aspect-ratio:auto;height:min(82vh,900px);cursor:zoom-out}
-.amb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.25)}
+.amb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(30px) brightness(.55) saturate(1.25);transform:translateZ(0)}
+.real:not(.shown) .amb{filter:blur(22px) brightness(.8) saturate(1.1)}
 .real::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgb(0 0 0/.35));pointer-events:none}
-.main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;filter:blur(18px)}
-.real.shown .main{filter:drop-shadow(0 12px 24px rgb(0 0 0/.5))}
+.main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;opacity:0}
+.real.shown .main{opacity:1}
 .zoom{position:absolute;right:10px;bottom:10px;z-index:1;font-size:13px;font-weight:600;color:#fff;background:rgb(0 0 0/.45);padding:4px 10px;border-radius:999px;display:none}
 .real.shown .zoom{display:block}
 @media(max-width:600px){.real{aspect-ratio:4/3}.main{padding:8px}}
@@ -151,7 +154,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
  <div class="wrap">
   <p><b>Güvenlik notu:</b> Bilgiler genel rehber niteliğindedir. Kimyasal ürünlerde yalnızca Sağlık Bakanlığı ruhsatlı biyosidal ürünleri kullanın, etiketi okuyun; çocuk ve evcil hayvanları uzak tutun. Doğal karışımlar da (ör. borik asit) yutulursa zararlıdır.</p>
   <p>Zehirlenme şüphesinde Ulusal Zehir Danışma Merkezi: <b>114</b> · Acil: <b>112</b></p>
-  <p style="color:var(--mut)">Prototip sürüm 0.4 — içerik taslaktır; gerçek fotoğraflar Wikimedia Commons'tan, lisansları detay ekranında belirtilmiştir, uzman onayından geçirilecektir.</p>
+  <p style="color:var(--mut)">Prototip sürüm 0.5 — içerik taslaktır; gerçek fotoğraflar Wikimedia Commons'tan, lisansları detay ekranında belirtilmiştir, uzman onayından geçirilecektir.</p>
  </div>
 </footer>
 
@@ -179,25 +182,50 @@ function bug(t,c){
  return `<svg viewBox="0 0 120 120" aria-hidden="true">${sh}${g}</svg>`;
 }
 const vis=()=>P.filter(p=>p.loc.includes(S.loc));
+const LAY={
+ d:{vb:[820,470],roof:'M38 152L310 48L582 152Z',chim:[440,70,34,60],walls:[58,150,504,290],ground:440,
+   rooms:[['yatak',58,150,300,140],['banyo',358,150,204,140],['salon',58,290,196,150],['mutfak',254,290,160,150],['kiler',414,290,148,150],['bahce',596,250,210,190]],fs:18,moon:[770,60],stars:[[640,40],[700,110],[600,95],[520,30],[90,60],[170,30],[30,110]]},
+ m:{vb:[400,640],roof:'M10 132L200 36L390 132Z',chim:[292,58,28,52],walls:[18,130,364,400],ground:530,
+   rooms:[['yatak',18,130,200,150],['banyo',218,130,164,150],['salon',18,280,190,150],['mutfak',208,280,174,150],['kiler',18,430,364,100],['bahce',0,540,400,96]],fs:17,moon:[352,34],stars:[[40,40],[90,18],[130,70],[260,22],[380,96],[20,100]]}
+};
+let lay='d';
+function pill(x,y,label,n,fs){const w=Math.round(label.length*fs*.6)+fs*3.1;const hh=fs*1.9;return `<g pointer-events="none"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${hh/2}" fill="#fff" opacity=".96"/><text x="${x+fs*.75}" y="${y+hh*.68}" font-size="${fs}" font-weight="800" fill="#16232a">${label}</text><circle cx="${x+w-hh/2}" cy="${y+hh/2}" r="${hh/2-3}" fill="${n?'#f2b705':'#d9e1e3'}"/><text x="${x+w-hh/2}" y="${y+hh*.68}" font-size="${fs*.95}" font-weight="800" fill="#16232a" text-anchor="middle">${n}</text></g>`}
+function win(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#ffd77a"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="url(#glow)"/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}" stroke="#7a5c45" stroke-width="3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="#7a5c45" stroke-width="4"/><rect x="${x-4}" y="${y+h}" width="${w+8}" height="5" rx="2" fill="#7a5c45"/>`}
+const WALL={yatak:'#f0e2ef',banyo:'#dcedf0',salon:'#f5e7cf',mutfak:'#f7ecd6',kiler:'#e6d4b0'};
+function furn(k,x,y,w,h,fs){
+ const s=Math.min(1,(w-16)/210,(h-fs*2.4)/100),b=y+h,px=x+10;let o='';
+ const g=(dx,inner)=>`<g transform="translate(${px+dx} ${b-6}) scale(${s})">${inner}</g>`;
+ if(k==='yatak'){o+=win(x+w-70*s-16,y+fs*2.6,56*s,46*s);o+=g(0,`<rect x="0" y="-74" width="14" height="74" rx="4" fill="#9a6b4a"/><rect x="10" y="-24" width="150" height="14" fill="#9a6b4a"/><rect x="12" y="-44" width="146" height="22" rx="6" fill="#fff"/><rect x="60" y="-46" width="100" height="26" rx="6" fill="#6f9fc0"/><rect x="60" y="-46" width="100" height="6" rx="3" fill="#8fb8d4"/><rect x="20" y="-56" width="36" height="14" rx="6" fill="#fff" stroke="#e5d9c9"/><rect x="168" y="-34" width="30" height="34" rx="3" fill="#b8865f"/><path d="M174 -50H192L188 -62H178Z" fill="#f2b705"/><rect x="182" y="-50" width="3" height="16" fill="#7a5c45"/>`)}
+ if(k==='banyo'){o+=`<g opacity=".35">${[0,1,2,3,4,5].map(i=>`<path d="M${x} ${y+fs*2.4+i*16}H${x+w}" stroke="#9cc4cc" stroke-width="1.5"/>`).join('')}</g>`;o+=g(0,`<ellipse cx="160" cy="-70" rx="16" ry="20" fill="#cfe6ea" stroke="#9a6b4a" stroke-width="3"/><rect x="146" y="-40" width="30" height="8" rx="3" fill="#fff"/><rect x="156" y="-32" width="10" height="32" fill="#e3ecee"/><path d="M0 -40H120V-26Q116 -4 96 -4H24Q4 -4 0 -26Z" fill="#fff" stroke="#cfdde0" stroke-width="2"/><rect x="-2" y="-44" width="124" height="7" rx="3" fill="#e3ecee"/><circle cx="30" cy="-52" r="6" fill="#fff" opacity=".9"/><circle cx="42" cy="-58" r="4" fill="#fff" opacity=".9"/><path d="M110 -44V-64H100" stroke="#9aa7ad" stroke-width="4" fill="none"/>`)}
+ if(k==='salon'){o+=win(x+w-62*s-14,y+fs*2.6,52*s,44*s);o+=g(0,`<ellipse cx="80" cy="-2" rx="90" ry="7" fill="#c2563a" opacity=".55"/><rect x="0" y="-62" width="130" height="30" rx="10" fill="#4f8a8b"/><rect x="0" y="-36" width="130" height="26" rx="8" fill="#3f7475"/><rect x="-8" y="-46" width="18" height="38" rx="8" fill="#4f8a8b"/><rect x="120" y="-46" width="18" height="38" rx="8" fill="#4f8a8b"/><rect x="30" y="-56" width="26" height="18" rx="6" fill="#f2b705"/><rect x="8" y="-10" width="5" height="10" fill="#5b4433"/><rect x="118" y="-10" width="5" height="10" fill="#5b4433"/><rect x="156" y="-30" width="20" height="30" rx="4" fill="#c2563a"/><path d="M166 -30C150 -60 160 -80 166 -86C172 -80 182 -60 166 -30Z" fill="#3f7a4a"/><path d="M166 -40C156 -56 148 -60 146 -66M166 -44C176 -58 184 -60 188 -66" stroke="#5a9a5e" stroke-width="5" fill="none" stroke-linecap="round"/>`)}
+ if(k==='mutfak'){o+=g(0,`<rect x="0" y="-104" width="150" height="30" rx="3" fill="#7fa99b"/><path d="M50 -104V-74M100 -104V-74" stroke="#5f8a7c" stroke-width="2"/><g opacity=".5">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${i*15}" y="-70" width="13" height="13" fill="#fff"/>`).join('')}</g><rect x="0" y="-50" width="150" height="50" rx="3" fill="#7fa99b"/><rect x="-2" y="-54" width="154" height="8" rx="2" fill="#5b4433"/><path d="M50 -46V0M100 -46V0" stroke="#5f8a7c" stroke-width="2"/><circle cx="44" cy="-24" r="2.5" fill="#fff"/><circle cx="56" cy="-24" r="2.5" fill="#fff"/><rect x="104" y="-40" width="42" height="30" rx="3" fill="#2f3b3f"/><rect x="108" y="-60" width="34" height="6" rx="3" fill="#2f3b3f"/><path d="M118 -62Q120 -70 124 -66T130 -72" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><rect x="14" y="-64" width="22" height="10" rx="3" fill="#c2563a"/>`)}
+ if(k==='kiler'){const n=Math.max(1,Math.min(3,Math.floor((w-20)/(110*s))));o+=g(0,[...Array(n)].map((_,j)=>`<g transform="translate(${j*112} 0)">${[0,1,2].map(i=>`<rect x="0" y="${-8-i*30}" width="100" height="5" rx="2" fill="#8a6a4f"/><rect x="6" y="${-30-i*30}" width="18" height="22" rx="3" fill="#e9b949"/><rect x="28" y="${-26-i*30}" width="14" height="18" rx="3" fill="#fff" opacity=".85"/><rect x="46" y="${-32-i*30}" width="24" height="24" rx="2" fill="#c99d6a"/><rect x="74" y="${-24-i*30}" width="16" height="16" rx="8" fill="#c2563a" opacity=".8"/>`).join('')}<rect x="-2" y="-96" width="4" height="96" fill="#8a6a4f"/><rect x="98" y="-96" width="4" height="96" fill="#8a6a4f"/></g>`).join(''))}
+ return o}
+function garden(x,y,w,h){const b=y+h;let f='';for(let i=x+10;i<x+w-6;i+=14)f+=`<rect x="${i}" y="${b-46}" width="9" height="40" rx="2" fill="#f4efe4"/><path d="M${i} ${b-46}L${i+4.5} ${b-54}L${i+9} ${b-46}Z" fill="#f4efe4"/>`;
+ const tx=x+w*.68,ty=b-14,ts=Math.min(1,h/150);
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="url(#grass)"/>${f}<rect x="${x+6}" y="${b-36}" width="${w-12}" height="4" fill="#e3dccd"/><rect x="${x+6}" y="${b-22}" width="${w-12}" height="4" fill="#e3dccd"/>
+ <g transform="translate(${tx} ${ty}) scale(${ts})"><rect x="-7" y="-70" width="14" height="70" rx="4" fill="#7a5c45"/><circle cx="0" cy="-96" r="38" fill="#2f6b3e"/><circle cx="-26" cy="-78" r="26" fill="#3f7a4a"/><circle cx="24" cy="-80" r="28" fill="#3f7a4a"/><circle cx="-8" cy="-110" r="22" fill="#5a9a5e"/><circle cx="14" cy="-104" r="9" fill="#e86a4a"/><circle cx="-20" cy="-88" r="7" fill="#e86a4a"/></g>
+ ${[0,1,2,3,4,5].map(i=>{const fx=x+20+i*Math.min(26,w/12),c=['#f2b705','#e86a4a','#fff','#c07ad6','#f2b705','#e86a4a'][i];return `<path d="M${fx} ${b-4}V${b-20}" stroke="#2f6b3e" stroke-width="3"/><circle cx="${fx}" cy="${b-22}" r="6" fill="${c}"/><circle cx="${fx}" cy="${b-22}" r="2.5" fill="#7a5c45"/>`}).join('')}`}
 function house(){
- const box=[['yatak',90,120,300,130],['banyo',390,120,170,130],['salon',90,250,220,150],['mutfak',310,250,140,150],['kiler',450,250,110,150],['bahce',590,250,190,150]];
- const n=k=>vis().filter(p=>p.od.includes(k)).length;
- $('#house').innerHTML=`<svg viewBox="0 0 800 430" role="group" aria-label="Kesitli ev çizimi">
- <path d="M70 122L325 30L580 122Z" fill="#c2563a"/><path d="M325 30L580 122H560L325 44Z" fill="#000" opacity=".15"/>
- <rect x="0" y="400" width="800" height="30" fill="#3f7a4a"/><path d="M600 400Q620 300 650 400M700 400Q730 320 760 400" fill="#5a9a5e"/>
- <rect x="80" y="118" width="490" height="286" fill="#f3e7cc" stroke="#16232a" stroke-width="6"/>
- ${box.map(([k,x,y,w,h])=>`<g class="room${S.room===k?' on':''}" data-room="${k}" tabindex="0" role="button" aria-label="${ROOMS[k]}, ${n(k)} tür"><rect class="bg" x="${x}" y="${y}" width="${w-(k==='bahce'?0:10)}" height="${h-8}" rx="${k==='bahce'?16:0}" fill="${k==='bahce'?'#8fc49a':'#efe2c6'}" stroke="${k==='bahce'?'none':'#d4c29b'}" stroke-width="2"/>${furn(k,x,y,w,h)}<text x="${x+14}" y="${y+36}" font-size="26" font-weight="800" fill="#16232a">${ROOMS[k].replace(' ve ',' / ')}</text><circle cx="${x+w-(k==='bahce'?30:40)}" cy="${y+30}" r="20" fill="#16232a"/><text x="${x+w-(k==='bahce'?30:40)}" y="${y+39}" font-size="24" font-weight="800" fill="#f2b705" text-anchor="middle">${n(k)}</text></g>`).join('')}
+ const el=$('#house');lay=el.clientWidth&&el.clientWidth<560?'m':'d';el.classList.toggle('mob',lay==='m');
+ const L=LAY[lay],[W,H]=L.vb,fs=L.fs,n=k=>vis().filter(p=>p.od.includes(k)).length,[wx,wy,ww,wh]=L.walls;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Kesitli ev çizimi">
+ <defs><linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc48f"/><stop offset="1" stop-color="#5a9a5e"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient><linearGradient id="roofg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0603f"/><stop offset="1" stop-color="#a8432c"/></linearGradient></defs>
+ <circle cx="${L.moon[0]}" cy="${L.moon[1]}" r="20" fill="#fff3c4"/><circle cx="${L.moon[0]+9}" cy="${L.moon[1]-6}" r="17" fill="#1f4e5f"/>
+ ${L.stars.map(([sx,sy],i)=>`<circle cx="${sx}" cy="${sy}" r="${i%2?1.8:2.6}" fill="#fff" opacity=".7"/>`).join('')}
+ <ellipse cx="${W/2}" cy="${L.ground+18}" rx="${W*.62}" ry="40" fill="#163a47"/>
+ <rect x="${L.chim[0]}" y="${L.chim[1]}" width="${L.chim[2]}" height="${L.chim[3]}" fill="#8a3a26"/><rect x="${L.chim[0]-4}" y="${L.chim[1]-8}" width="${L.chim[2]+8}" height="10" rx="2" fill="#6e2e1e"/>
+ <path d="${L.roof}" fill="url(#roofg)"/><path d="${L.roof}" fill="none" stroke="#6e2e1e" stroke-width="6" stroke-linejoin="round"/>
+ <rect x="${wx-6}" y="${wy-6}" width="${ww+12}" height="${wh+12}" rx="4" fill="#16232a"/>
+ ${L.rooms.map(([k,x,y,w,hh])=>{const isG=k==='bahce',label=(lay==='d'&&k==='kiler')?'Kiler':ROOMS[k].replace(' ve ',' / ');
+   return `<g class="room${S.room===k?' on':''}" data-room="${k}" tabindex="0" role="button" aria-pressed="${S.room===k}" aria-label="${ROOMS[k]}, ${n(k)} tür">
+   ${isG?garden(x,y,w,hh):`<rect x="${x+3}" y="${y+3}" width="${w-6}" height="${hh-6}" fill="${WALL[k]}"/><rect x="${x+3}" y="${y+hh-12}" width="${w-6}" height="9" fill="#c9a77f"/>${furn(k,x+3,y+3,w-6,hh-9,fs)}`}
+   <rect class="hl" x="${x+3}" y="${y+3}" width="${w-6}" height="${hh-6}" rx="${isG?16:0}"/>
+   ${pill(x+12,y+12,label,n(k),fs)}</g>`}).join('')}
  </svg>`;
  document.querySelectorAll('.room').forEach(r=>{const f=()=>setRoom(r.dataset.room);r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 }
-function furn(k,x,y,w,h){const b=y+h-10,f='#c9b48a',f2='#a8946b';
- if(k==='yatak')return `<rect x="${x+30}" y="${b-50}" width="150" height="40" rx="6" fill="#fff"/><rect x="${x+30}" y="${b-28}" width="150" height="18" fill="${f2}"/><rect x="${x+20}" y="${b-70}" width="14" height="60" fill="${f2}"/>`;
- if(k==='banyo')return `<path d="M${x+20} ${b-40}H${x+130}V${b-24}Q${x+125} ${b-10} ${x+110} ${b-10}H${x+40}Q${x+25} ${b-10} ${x+20} ${b-24}Z" fill="#fff"/><rect x="${x+20}" y="${b-46}" width="110" height="8" fill="#cfd8dc"/>`;
- if(k==='salon')return `<rect x="${x+20}" y="${b-46}" width="130" height="36" rx="10" fill="${f2}"/><rect x="${x+20}" y="${b-66}" width="130" height="26" rx="8" fill="${f}"/><rect x="${x+165}" y="${b-50}" width="24" height="40" fill="#5a9a5e" rx="12"/>`;
- if(k==='mutfak')return `<rect x="${x+12}" y="${b-50}" width="110" height="40" fill="#fff"/><rect x="${x+12}" y="${b-56}" width="110" height="8" fill="${f2}"/><rect x="${x+20}" y="${b-110}" width="94" height="30" fill="${f}"/>`;
- if(k==='kiler')return [0,1,2].map(i=>`<rect x="${x+12}" y="${b-30-i*32}" width="80" height="6" fill="${f2}"/><rect x="${x+18}" y="${b-50-i*32}" width="18" height="20" fill="#e2cfa6"/><rect x="${x+44}" y="${b-46-i*32}" width="14" height="16" fill="#fff"/>`).join('');
- if(k==='bahce')return `<circle cx="${x+120}" cy="${b-60}" r="34" fill="#3f7a4a"/><rect x="${x+116}" y="${b-30}" width="8" height="20" fill="#7a5c45"/><rect x="${x+30}" y="${b-30}" width="30" height="20" fill="#c2563a"/>`;
- return ''}
+const houseRO=new ResizeObserver(()=>{const w=$('#house').clientWidth,nl=w&&w<560?'m':'d';if(nl!==lay)house()});houseRO.observe($('#house'));
 function chips(){$('#chips').innerHTML=[['',`Tüm odalar`],...Object.entries(ROOMS)].map(([k,v])=>`<button class="chip" data-r="${k}" aria-pressed="${(S.room||'')===k}">${v}</button>`).join('');document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setRoom(b.dataset.r||null))}
 function grid(){
  const q=S.q.toLocaleLowerCase('tr');
@@ -219,7 +247,7 @@ const SAFE=`<details class="safe"><summary>Kimyasal ürünü güvenle uygulamak:
 <li><b>Zehirlenme şüphesinde</b> 114'ü (Ulusal Zehir Danışma Merkezi) ara; hastaneye giderken ürünün etiketini yanına al.</li>
 </ol></details>`;
 let last=null,showAll=false;try{showAll=localStorage.getItem('bocek-foto')==='1'}catch(e){}
-const photo=p=>p.foto?`<figure class="real${showAll?' shown':''}" id="real" style="margin-inline:0"><img class="amb" src="${esc(p.foto)}" alt="" aria-hidden="true"><img class="main" src="${esc(p.foto)}" alt="${esc(p.ad)}, gerçek fotoğraf"><span class="zoom">Büyütmek için dokun</span><div class="veil"><span>Gerçek fotoğraf, yakın çekim</span><button id="reveal">Fotoğrafı göster</button></div></figure>${p.fotoKaynak?`<p class="credit">Fotoğraf: <a href="${esc(p.fotoLink||'#')}">${esc(p.fotoKaynak)}</a>${p.lisans?', '+(p.lisansLink?`<a href="${esc(p.lisansLink)}">${esc(p.lisans)}</a>`:esc(p.lisans)):''}, Wikimedia Commons</p>`:''}<label class="pref"><input type="checkbox" id="pref"${showAll?' checked':''}> Gerçek fotoğrafları hep açık göster</label>`:`<div class="real"><p class="noph">Gerçek fotoğraf henüz eklenmedi.</p></div>`;
+const photo=p=>p.foto?`<figure class="real${showAll?' shown':''}" id="real" style="margin-inline:0"><img class="amb" src="${esc(p.foto)}" alt="" aria-hidden="true"><img class="main" src="${esc(p.foto)}" alt="${esc(p.ad)}, gerçek fotoğraf"><span class="zoom">Büyütmek için dokun</span><div class="veil"><span>Gerçek fotoğraf, yakın çekim</span><button id="reveal" type="button">Fotoğrafı göster</button></div></figure>${p.fotoKaynak?`<p class="credit">Fotoğraf: <a href="${esc(p.fotoLink||'#')}">${esc(p.fotoKaynak)}</a>${p.lisans?', '+(p.lisansLink?`<a href="${esc(p.lisansLink)}">${esc(p.lisans)}</a>`:esc(p.lisans)):''}, Wikimedia Commons</p>`:''}<label class="pref"><input type="checkbox" id="pref"${showAll?' checked':''}> Gerçek fotoğrafları hep açık göster</label>`:`<div class="real"><p class="noph">Gerçek fotoğraf henüz eklenmedi.</p></div>`;
 function open(id){const p=P.find(x=>x.id===id);last=document.activeElement;
  const T=[['fiz','Fiziksel'],['dog','Doğal karışımlar'],['kim','Kimyasal (uzman önerili)']];
  $('#panel').innerHTML=`<div class="ph"><div class="pic">${bug(p.t,p.c)}</div><div><h2 id="dname">${esc(p.ad)}</h2><span class="lat">${esc(p.lat)}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>${photo(p)}
@@ -229,8 +257,7 @@ function open(id){const p=P.find(x=>x.id===id);last=document.activeElement;
  const show=k=>{document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));$('#tp').innerHTML=(k==='kim'?`<p class="warn">Etiketteki dozu aşma, ruhsatsız ürün kullanma. Satın almadan önce etiketteki karekodu okutarak ürünün Sağlık Bakanlığı ruhsatını kontrol et. Etken madde adları bilgi amaçlıdır; marka önerisi değildir.</p>${SAFE}`:k==='dog'?`<p class="warn">"Doğal" her zaman zararsız demek değildir; karışımları çocuk ve hayvanlardan uzak tut.</p>`:'')+`<ul>${p[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.k));show('fiz');
  $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#x').onclick=close;$('#x').focus();
- const rv=$('#reveal');if(rv)rv.onclick=e=>{e.stopPropagation();$('#real').classList.add('shown')};
- const rl=$('#real');if(rl)rl.onclick=()=>{if(rl.classList.contains('shown')){rl.classList.toggle('big');rl.querySelector('.zoom').textContent=rl.classList.contains('big')?'Küçültmek için dokun':'Büyütmek için dokun'}};
+ const rl=$('#real');if(rl)rl.onclick=()=>{if(!rl.classList.contains('shown')){rl.classList.add('shown');return}rl.classList.toggle('big');rl.querySelector('.zoom').textContent=rl.classList.contains('big')?'Küçültmek için dokun':'Büyütmek için dokun'};
  const pf=$('#pref');if(pf)pf.onchange=()=>{showAll=pf.checked;try{localStorage.setItem('bocek-foto',showAll?'1':'0')}catch(e){}$('#real').classList.toggle('shown',showAll)};
 }
 function close(){$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true');last&&last.focus()}
