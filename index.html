@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evdeki Böcekler Rehberi</title>
-<meta name="claude:search" content="Evlerde, apartmanlarda, villalarda ve otellerde görülen böcek türlerini tanıtan etkileşimli bir rehber. Gece sahnesindeki kesitli bir evde odaya dokunarak o odada yaşayan türleri süzer, her tür için gerçek fotoğrafı tam ekran büyütür, belirtileri ve fiziksel, doğal ve kimyasal mücadele yöntemlerini sekmelerde okursunuz. Sade çizimli kartlar ve etkinlik rozetli doğal yöntemlerle bir saha rehberi kataloğu gibi görünür.">
+<title>Böcek ve Zararlı Rehberi</title>
+<meta name="claude:search" content="Evlerde, apartmanlarda, villalarda, otellerde, okul ve yurtlarda ve hastanelerde görülen böcek, kemirgen ve akrepleri tanıtan etkileşimli bir rehber. Gece sahnesindeki kesitli binada odaya dokunarak o odadaki türleri ve kaynaklı riskli noktaları görür, her tür için gerçek fotoğrafı tam ekran büyütür, belirtileri ve fiziksel, doğal ve kimyasal mücadele yöntemlerini sekmelerde okursunuz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -113,6 +113,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .spt button{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid #d9e1e3;background:#f6f8f8;color:#16232a;font-weight:700;font-size:14px}
 .spc{display:flex;gap:10px;align-items:flex-start;background:#fff4d1;border-radius:12px;padding:10px 12px;font-size:15px;cursor:pointer}
 .spc input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#2d7a4f}
+.spwarn{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fff4d6;color:#4a3a10;font-size:14px;line-height:1.5;border-left:4px solid #f2b705}
 .sps{margin:0;padding-left:18px;font-size:13px;color:#566870}
 .sps a{color:#1f4e5f;overflow-wrap:anywhere}
 .spe{color:#bcd6dd;font-size:15px;margin:0}
@@ -124,13 +125,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
  <div class="wrap">
   <div class="hd">
    <div>
-    <h1>Evdeki böcekler <em>rehberi</em></h1>
-    <p>Evinde, apartmanında, villanda, otel odanda, okulunda ya da hastanede karşına çıkabilecek türleri tanı; nerede yaşadıklarını, belirtilerini ve nasıl mücadele edileceğini öğren.</p>
+    <h1>Böcek ve zararlı <em>rehberi</em></h1>
+    <p>Evde, villada, otelde, okulda ya da hastanede karşına çıkabilecek böcek, kemirgen ve akrepleri tanı; nerede yaşadıklarını, belirtilerini ve nasıl mücadele edileceğini öğren.</p>
     <div class="stats" id="stats"></div>
    </div>
    <div class="locw">
-    <small>Nerede yaşıyorsun?</small>
-    <div class="loc" role="group" aria-label="Yaşam alanı">
+    <small>Nereye bakalım?</small>
+    <div class="loc" role="group" aria-label="Mekân seçimi">
      <button data-loc="konut" aria-pressed="true">Ev ve apartman</button>
      <button data-loc="villa" aria-pressed="false">Villa ve bahçe</button>
      <button data-loc="otel" aria-pressed="false">Otel</button>
@@ -283,7 +284,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
  <div class="wrap">
   <p><b>Güvenlik notu:</b> Bilgiler genel rehber niteliğindedir. Kimyasal ürünlerde yalnızca Sağlık Bakanlığı ruhsatlı biyosidal ürünleri kullanın, etiketi okuyun; çocuk ve evcil hayvanları uzak tutun. Doğal karışımlar da (ör. borik asit) yutulursa zararlıdır.</p>
   <p>Zehirlenme şüphesinde Ulusal Zehir Danışma Merkezi: <b>114</b> · Acil: <b>112</b></p>
-  <p class="fm">Prototip sürüm 1.5. İçerik taslaktır ve uzman onayından geçirilecektir. Gerçek fotoğraflar Wikimedia Commons'tan alınmıştır; lisansları detay ekranında belirtilmiştir.</p>
+  <p class="fm">Prototip sürüm 1.6. İçerik taslaktır ve uzman onayından geçirilecektir. Gerçek fotoğraflar Wikimedia Commons'tan alınmıştır; lisansları detay ekranında belirtilmiştir.</p>
  </div>
 </footer>
 
@@ -328,6 +329,10 @@ function bug(t,c){
  return `<svg viewBox="0 0 120 120" aria-hidden="true">${sh}${g}</svg>`;
 }
 const vis=()=>P.filter(p=>p.loc.includes(S.loc));
+const RKEYS=['mutfak','banyo','yatak','salon','kiler','bahce'];
+const odsOf=p=>(p.odLoc&&p.odLoc[S.loc])||p.od;
+const inRoom=(p,k)=>odsOf(p).includes(k)||(window.NOKTALAR||[]).some(n=>n.loc===S.loc&&n.oda===k&&n.tur.includes(p.id));
+const roomsOf=p=>[...new Set([...odsOf(p),...RKEYS])].filter(k=>inRoom(p,k));
 
 /* ---------- sahne ---------- */
 const LAY={
@@ -571,7 +576,7 @@ function villaShell(L){return `<rect x="${L.chim[0]}" y="${L.chim[1]}" width="${
 function house(enter){
  const el=$('#house'),cw=el.parentElement.clientWidth||900;lay=cw<560?'m':cw<980?'d':'w';
  el.classList.toggle('mob',lay==='m');{const zb=document.getElementById('zback');if(zb)zb.textContent=(S.loc==='otel'||S.loc==='okul'||S.loc==='hastane')?'← Tüm bina':'← Tüm ev'}el.classList.toggle('wide',lay==='w');
- const loc=S.loc,wide=lay==='w',L=LAY[wide?'d':lay],[W,H]=wide?[1240,540]:L.vb,fs=L.fs,n=k=>vis().filter(p=>p.od.includes(k)).length,[wx,wy,ww,wh]=L.walls;
+ const loc=S.loc,wide=lay==='w',L=LAY[wide?'d':lay],[W,H]=wide?[1240,540]:L.vb,fs=L.fs,n=k=>vis().filter(p=>inRoom(p,k)).length,[wx,wy,ww,wh]=L.walls;
  const sh=wide?[220,50]:[0,0],moon=wide?[1140,74]:L.moon;
  const rooms=L.rooms.map(r=>r[0]==='bahce'&&loc==='konut'&&lay!=='m'?['bahce',572,212,190,128]:r);
  const yard=loc==='villa'?villaYard:loc==='otel'?otelYard:loc==='okul'?okulYard:loc==='hastane'?hastaneYard:aptYard;
@@ -605,9 +610,9 @@ function chips(){$('#chips').innerHTML=[['',`Tüm odalar`],...Object.keys(ROOMS)
 const RK=[null,['Düşük risk','#3aa66a'],['Orta risk','#e0a400'],['Yüksek risk','#d0482c']];
 function grid(anim=true){
  const q=S.q.toLocaleLowerCase('tr');
- const L=vis().filter(p=>(!S.room||p.od.includes(S.room))&&(!q||(p.ad+' '+p.lat+' '+p.oz).toLocaleLowerCase('tr').includes(q)));
+ const L=vis().filter(p=>(!S.room||inRoom(p,S.room))&&(!q||(p.ad+' '+p.lat+' '+p.oz).toLocaleLowerCase('tr').includes(q)));
  $('#count').textContent=`${L.length} tür gösteriliyor${S.room?' · '+lbl(S.room):''}`;
- $('#grid').innerHTML=L.length?L.map((p,i)=>`<button class="card${anim?' rise':''}" data-id="${esc(p.id)}" style="--c:${esc(p.c)};--i:${i}"><span class="rk"><i style="background:${RK[p.r][1]}"></i>${RK[p.r][0]}</span><div class="pic" style="--rb:var(--r-${esc(p.od[0])})">${bug(p.t,p.c)}</div><div class="cb"><h3>${esc(p.ad)}</h3><span class="lat">${esc(p.lat)}</span><p>${esc(p.oz)}</p><div class="tags">${p.od.slice(0,3).map((o,i)=>`<span class="tag${i?'':' main1'}" style="--rb:var(--r-${o})">${lbl(o)}</span>`).join('')}</div><span class="more">Tanı ve mücadele →</span></div></button>`).join(''):`<div class="empty">Bu seçimle eşleşen tür yok. Aramayı temizle ya da başka bir oda seç.</div>`;
+ $('#grid').innerHTML=L.length?L.map((p,i)=>`<button class="card${anim?' rise':''}" data-id="${esc(p.id)}" style="--c:${esc(p.c)};--i:${i}"><span class="rk"><i style="background:${RK[p.r][1]}"></i>${RK[p.r][0]}</span><div class="pic" style="--rb:var(--r-${esc(roomsOf(p)[0]||p.od[0])})">${bug(p.t,p.c)}</div><div class="cb"><h3>${esc(p.ad)}</h3><span class="lat">${esc(p.lat)}</span><p>${esc(p.oz)}</p><div class="tags">${roomsOf(p).slice(0,3).map((o,i)=>`<span class="tag${i?'':' main1'}" style="--rb:var(--r-${o})">${lbl(o)}</span>`).join('')}</div><span class="more">Tanı ve mücadele →</span></div></button>`).join(''):`<div class="empty">Bu seçimle eşleşen tür yok. Aramayı temizle ya da başka bir oda seç.</div>`;
  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>open(c.dataset.id));
 }
 let GEO=null,VB=[0,0,1,1],zAnim=0;
@@ -639,9 +644,9 @@ function drawSpots(){const L=$('#spotL');if(!L||!GEO)return;if(!S.room){L.innerH
 function pickSpot(id,fromScene){S.spot=S.spot===id&&!fromScene?null:id;drawSpots();renderPanel();if(fromScene){const d=$('#spd');d&&d.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}}
 function renderPanel(){const sp=$('#sp');if(!S.room){sp.hidden=true;sp.innerHTML='';$('#hint').hidden=false;return}
  $('#hint').hidden=true;const L=roomSpots(),done=L.filter(s=>CK[s.id]).length,cur=L.find(s=>s.id===S.spot);
- const det=cur?`<div class="spd" id="spd"><h3>${L.indexOf(cur)+1}. ${esc(cur.ad)}</h3><p class="lab">Neden burası?</p><p>${esc(cur.neden)}</p><p class="lab">Burada görülebilen türler</p><div class="spt">${cur.tur.map(t=>{const p=P.find(x=>x.id===t);return p?`<button type="button" data-t="${esc(t)}">${esc(p.ad)} →</button>`:''}).join('')}</div><label class="spc"><input type="checkbox" id="spck" ${CK[cur.id]?'checked':''}><span><b>Kontrol et:</b> ${esc(cur.kontrol)}</span></label><p class="lab">Kaynak (İngilizce)</p><ul class="sps">${cur.kaynak.map(k=>SRC[k]?`<li><a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`:'').join('')}</ul></div>`
+ const det=cur?`<div class="spd" id="spd"><h3>${L.indexOf(cur)+1}. ${esc(cur.ad)}</h3><p class="lab">Neden burası?</p><p>${esc(cur.neden)}</p><p class="lab">Burada görülebilen türler</p><div class="spt">${cur.tur.map(t=>{const p=P.find(x=>x.id===t);return p?`<button type="button" data-t="${esc(t)}">${esc(p.ad)} →</button>`:''}).join('')}</div><label class="spc"><input type="checkbox" id="spck" ${CK[cur.id]?'checked':''}><span><b>Kontrol et:</b> ${esc(cur.kontrol)}</span></label><p class="lab">Kaynaklar</p><ul class="sps">${cur.kaynak.map(k=>SRC[k]?`<li><a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`:'').join('')}</ul></div>`
   :`<p class="spe" id="spd">${L.length?'Sahnedeki numaralı noktalara ya da listeden birine dokun.':'Bu odada işaretli bir nokta yok.'}</p>`;
- sp.innerHTML=`<div class="sph"><h2>${esc(lbl(S.room))}: riskli noktalar</h2><p>${L.length} nokta · ${done} kontrol edildi</p></div><div class="spg"><ul class="spl">${L.map((s,i)=>`<li><button type="button" data-s="${s.id}" class="${CK[s.id]?'ok':''}" aria-current="${S.spot===s.id}"><span class="no">${CK[s.id]?'✓':i+1}</span><span>${esc(s.ad)}</span></button></li>`).join('')}</ul>${det}</div>`;
+ sp.innerHTML=`<div class="sph"><h2>${esc(lbl(S.room))}: riskli noktalar</h2><p>${L.length} nokta · ${done} kontrol edildi</p></div>${S.loc==='hastane'?'<p class="spwarn"><b>Hastanede:</b> Bir zararlı görürseniz hemşireye ya da birim sorumlusuna bildirin. Hasta alanlarında kendiniz ilaç ya da sprey kullanmayın; uygulamayı hastanenin yetkili firması yapar.</p>':''}<div class="spg"><ul class="spl">${L.map((s,i)=>`<li><button type="button" data-s="${s.id}" class="${CK[s.id]?'ok':''}" aria-current="${S.spot===s.id}"><span class="no">${CK[s.id]?'✓':i+1}</span><span>${esc(s.ad)}</span></button></li>`).join('')}</ul>${det}</div>`;
  sp.hidden=false;
  sp.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>pickSpot(b.dataset.s,false));
  sp.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>open(b.dataset.t));
@@ -680,7 +685,7 @@ function open(id){const p=P.find(x=>x.id===id);if(!p)return;cur=p;last=document.
  <div class="pgrid"><div class="pl">${photo(p)}<div class="facts"><div class="fact"><b>Nerede yaşar</b>${esc(p.ner)}</div><div class="fact"><b>Nasıl anlarsın</b>${esc(p.bel)}</div></div></div>
  <div class="pr"><div class="pro"><b>Ne zaman uzman çağırmalı?</b> ${esc(p.pro)}</div>${(p.kaynak&&window.KAYNAK)?`<p class="credit tsrc">Kaynaklar: ${p.kaynak.filter(k=>KAYNAK[k]).map(k=>`<a href="${esc(KAYNAK[k][1])}" target="_blank" rel="noopener">${esc(KAYNAK[k][0])}</a>`).join(' · ')}</p>`:''}<div class="tabs" role="tablist">${T.map(([k,v],i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${i===0}">${v}</button>`).join('')}</div>
  <div class="tp" id="tp"></div></div></div>`;
- const pane=k=>(k==='kim'?`<p class="warn">Etiketteki dozu aşma, ruhsatsız ürün kullanma. Satın almadan önce etiketteki karekodu okutarak ürünün Sağlık Bakanlığı ruhsatını kontrol et. Etken madde adları bilgi amaçlıdır; marka önerisi değildir.</p>${SAFE}`:k==='dog'?`<p class="warn">"Doğal" her zaman zararsız demek değildir; karışımları çocuk ve hayvanlardan uzak tut.</p>`:'')+(k==='dog'?natHTML(p.dog):`<ul>${p[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
+ const pane=k=>(k==='kim'?`<p class="warn">Etiketteki dozu aşma, ruhsatsız ürün kullanma. Satın almadan önce etiketteki karekodu okutarak ürünün Sağlık Bakanlığı ruhsatını kontrol et. Etken madde adları bilgi amaçlıdır; marka önerisi değildir. Etiketinde yalnızca profesyonel kullanım için olduğu yazan ürünleri yalnızca Sağlık Bakanlığı sertifikalı uygulayıcılar kullanabilir.</p><p class="credit">Türkiye mevzuatı: <a href="https://faolex.fao.org/docs/pdf/tur207835.pdf" target="_blank" rel="noopener">Biyosidal Ürünler Yönetmeliği değişikliği (etiketteki karekod)</a> · <a href="https://hsgm.saglik.gov.tr/depo/birimler/cevre-sagligi-db/Dokumanlar/Rehberler/Belediyeler_icin_Biyosidal_Urun_Uygulamalari_Rehberi.pdf" target="_blank" rel="noopener">Sağlık Bakanlığı · Biyosidal ürün uygulamaları rehberi</a> · <a href="https://faolex.fao.org/docs/pdf/tur150484.pdf" target="_blank" rel="noopener">Biyosidal Ürünler Yönetmeliği</a></p>${SAFE}`:k==='dog'?`<p class="warn">"Doğal" her zaman zararsız demek değildir; karışımları çocuk ve hayvanlardan uzak tut.</p>`:'')+(k==='dog'?natHTML(p.dog):`<ul>${p[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
  $('#tp').innerHTML=T.map(([k])=>`<div class="tpp" role="tabpanel" data-k="${k}">${pane(k)}</div>`).join('');
  const fitTp=()=>{const pn=$('#panel'),tb=document.querySelector('.tabs');if(pn&&tb)$('#tp').style.minHeight=Math.max(0,pn.clientHeight-tb.offsetHeight-8)+'px'};fitTp();window.onresize=fitTp;
  const show=k=>{const pn=$('#panel'),tb=document.querySelector('.tabs'),y=tb.getBoundingClientRect().top-pn.getBoundingClientRect().top,tgt=pn.scrollTop+y;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));document.querySelectorAll('#tp .tpp').forEach(d=>{const on=d.dataset.k===k;d.classList.toggle('on',on);d.setAttribute('aria-hidden',!on)});if(y<0)pn.scrollTop=tgt};
