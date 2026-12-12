@@ -163,11 +163,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
 .rk{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgb(255 255 255/.92);color:#16232a}
 .rk i{width:8px;height:8px;border-radius:50%;display:block}
-.cb{padding:14px 16px 16px;display:grid;gap:6px;flex:1}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb .more{margin-top:auto;padding-top:4px}
 .cb h3{font-size:20px}
 .lat{font-style:italic;color:var(--mut);font-size:14px}
 .cb p{margin:0;font-size:15px;color:var(--mut)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin-top:6px}
 .tag{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .tag.main1{background:var(--rb);border-color:transparent;font-weight:700}
 .more{margin-top:8px;font-size:14px;font-weight:700;color:light-dark(#1f4e5f,#8fd0e0)}
@@ -187,7 +188,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <style>
 .sheet{position:fixed;inset:0;background:rgb(6 16 20/.6);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .sheet.open{display:flex}
-.panel{background:var(--bg);width:min(900px,100%);max-height:92%;overflow:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:20px max(4vw,16px) 32px}
+.panel{background:var(--bg);width:min(900px,100%);height:92%;max-height:92%;overflow:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:20px max(4vw,16px) 32px}
 .ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:16px}
 .ph .pic{border-radius:16px;width:88px}
 .ph h2{font-size:clamp(28px,3.6vw,40px);font-weight:900}
@@ -207,7 +208,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);overflow-x:auto}
 .tab{min-height:44px;padding:8px 14px;border:0;background:none;font-weight:700;border-bottom:3px solid transparent;flex:none;color:var(--mut)}
 .tab[aria-selected=true]{border-color:var(--acc);color:var(--ink)}
+.tpp{display:none}.tpp.on{display:block}
+.pr .pro{margin:0 0 6px}.pr .tsrc{margin:0 0 16px}
 .tp ul{padding-left:20px;margin:14px 0}
+.tsrc{margin-top:12px;line-height:1.6}
 .tp li{margin:8px 0}
 .warn{background:light-dark(#fff4d1,#3a3010);border-radius:12px;padding:10px 14px;font-size:15px;margin:14px 0 0}
 .legend{font-size:14px;color:var(--mut);margin:12px 0 10px}
@@ -231,7 +235,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .pro{margin-top:14px;padding:12px 14px;border-left:4px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
 @media(min-width:900px){
  .sheet{align-items:center}
- .panel{width:min(1140px,94vw);max-height:90vh;border-radius:24px;padding:26px 30px 30px}
+ .panel{width:min(1140px,94vw);height:90vh;max-height:90vh;border-radius:24px;padding:26px 30px 30px}
  .ph .pic{width:96px}
  .pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:start}
  .pl{position:sticky;top:0}
@@ -271,7 +275,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
  <div class="wrap">
   <p><b>Güvenlik notu:</b> Bilgiler genel rehber niteliğindedir. Kimyasal ürünlerde yalnızca Sağlık Bakanlığı ruhsatlı biyosidal ürünleri kullanın, etiketi okuyun; çocuk ve evcil hayvanları uzak tutun. Doğal karışımlar da (ör. borik asit) yutulursa zararlıdır.</p>
   <p>Zehirlenme şüphesinde Ulusal Zehir Danışma Merkezi: <b>114</b> · Acil: <b>112</b></p>
-  <p class="fm">Prototip sürüm 1.2. İçerik taslaktır ve uzman onayından geçirilecektir. Gerçek fotoğraflar Wikimedia Commons'tan alınmıştır; lisansları detay ekranında belirtilmiştir.</p>
+  <p class="fm">Prototip sürüm 1.3. İçerik taslaktır ve uzman onayından geçirilecektir. Gerçek fotoğraflar Wikimedia Commons'tan alınmıştır; lisansları detay ekranında belirtilmiştir.</p>
  </div>
 </footer>
 
@@ -300,6 +304,18 @@ function bug(t,c){
  else if(t==='flea')g=`<path class="lg" d="M48 78L30 92L22 108M74 78L92 92L100 108M54 82L46 100M66 82L74 100" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="62" rx="22" ry="30" fill="${c}"/><ellipse cx="60" cy="34" rx="9" ry="7" fill="${c}"/><ellipse cx="52" cy="56" rx="5" ry="14" fill="${hl}"/>`;
  else if(t==='spider'){g='<g class="lg">';for(let i=0;i<4;i++)for(const s of[-1,1]){const y=50+i*7;g+=`<path d="M${60+s*8} ${y}Q${60+s*34} ${y-24+i*10} ${60+s*48} ${y+16+i*6}" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/>`}g+=`</g><circle cx="60" cy="52" r="12" fill="${c}"/><ellipse cx="60" cy="80" rx="18" ry="20" fill="${c}"/><ellipse cx="54" cy="76" rx="5" ry="9" fill="${hl}"/>`}
  else if(t==='fly')g=legs(60,70,3,24,10,d)+`<ellipse cx="38" cy="56" rx="24" ry="12" transform="rotate(-30 38 56)" fill="#dfe7ea" opacity=".85"/><ellipse cx="82" cy="56" rx="24" ry="12" transform="rotate(30 82 56)" fill="#dfe7ea" opacity=".85"/><ellipse cx="60" cy="72" rx="15" ry="22" fill="${c}"/><circle cx="60" cy="42" r="12" fill="${c}"/><circle cx="52" cy="40" r="6" fill="#a8432c"/><circle cx="68" cy="40" r="6" fill="#a8432c"/>`;
+ else if(t==='mouse'||t==='rat'){const R=t==='rat',bw=R?24:20,bh=R?32:26,er=R?7:10,pk='#e3a8a0',tl=R?4:3;
+  g=`<path class="an" d="M60 ${68+bh}Q58 ${R?112:108} ${R?82:78} ${R?110:106}Q${R?100:94} ${R?108:104} ${R?98:92} ${R?96:94}" stroke="${pk}" stroke-width="${tl}" fill="none" stroke-linecap="round"/>`
+   +`<g class="lg">${[[-1,52],[1,52],[-1,84],[1,84]].map(([s,y])=>`<ellipse cx="${60+s*(bw-2)}" cy="${y}" rx="5" ry="3.5" fill="${pk}"/>`).join('')}</g>`
+   +`<ellipse cx="60" cy="68" rx="${bw}" ry="${bh}" fill="${c}"/><ellipse cx="53" cy="64" rx="6" ry="${bh*.55}" fill="${hl}"/>`
+   +`<circle cx="${60-(R?11:13)}" cy="${R?32:29}" r="${er}" fill="${c}"/><circle cx="${60+(R?11:13)}" cy="${R?32:29}" r="${er}" fill="${c}"/><circle cx="${60-(R?11:13)}" cy="${R?32:29}" r="${er*.55}" fill="${pk}"/><circle cx="${60+(R?11:13)}" cy="${R?32:29}" r="${er*.55}" fill="${pk}"/>`
+   +`<path d="M${R?44:45} 48Q60 ${R?6:10} ${R?76:75} 48Q60 56 ${R?44:45} 48Z" fill="${c}"/>`
+   +`<circle cx="54" cy="36" r="2.2" fill="${d}"/><circle cx="66" cy="36" r="2.2" fill="${d}"/><circle cx="60" cy="${R?16:20}" r="3" fill="${pk}"/>`
+   +`<path class="an" d="M57 ${R?20:23}L40 ${R?16:20}M57 ${R?22:25}L41 ${R?26:29}M63 ${R?20:23}L80 ${R?16:20}M63 ${R?22:25}L79 ${R?26:29}" stroke="${d}" stroke-opacity=".45" stroke-width="1.2"/>`}
+ else if(t==='scorpion'){g='<g transform="translate(10 16) scale(.84)"><g class="lg">';for(let i=0;i<4;i++)for(const s of[-1,1]){const y=58+i*7;g+=`<path d="M${60+s*12} ${y}L${60+s*28} ${y-6+i*3}L${60+s*34} ${y+8+i*3}" stroke="${d}" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}g+='</g>';
+  g+=`<g class="an">${[-1,1].map(s=>`<path d="M${60+s*9} 46L${60+s*22} 34L${60+s*26} 24" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="${60+s*28}" cy="18" rx="7" ry="9" transform="rotate(${s*-20} ${60+s*28} 18)" fill="${c}"/><path d="M${60+s*25} 12L${60+s*29} 22" stroke="${d}" stroke-opacity=".4" stroke-width="1.5"/>`).join('')}</g>`;
+  g+=`<ellipse cx="60" cy="50" rx="12" ry="9" fill="${c}"/><ellipse cx="60" cy="70" rx="14" ry="16" fill="${c}"/>${[62,70,78].map(y=>`<path d="M47 ${y}Q60 ${y+3} 73 ${y}" stroke="${d}" stroke-opacity=".25" stroke-width="1.5" fill="none"/>`).join('')}<ellipse cx="55" cy="66" rx="4" ry="9" fill="${hl}"/>`;
+  g+=[[60,90,5.5],[62,99,5],[66,107,4.6],[73,111,4.3],[80,108,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('')+`<path d="M83 104Q90 98 86 92" stroke="${d}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`}
  return `<svg viewBox="0 0 120 120" aria-hidden="true">${sh}${g}</svg>`;
 }
 const vis=()=>P.filter(p=>p.loc.includes(S.loc));
@@ -566,9 +582,12 @@ function open(id){const p=P.find(x=>x.id===id);if(!p)return;cur=p;last=document.
  const T=[['fiz','Fiziksel'],['dog','Doğal ve ev yapımı'],['kim','Kimyasal (uzman önerili)']];
  $('#panel').innerHTML=`<div class="ph"><div class="pic" style="--c:${esc(p.c)};--rb:var(--r-${esc(p.od[0])})">${bug(p.t,p.c)}</div><div><h2 id="dname">${esc(p.ad)}</h2><span class="lat">${esc(p.lat)}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>
  <div class="pgrid"><div class="pl">${photo(p)}<div class="facts"><div class="fact"><b>Nerede yaşar</b>${esc(p.ner)}</div><div class="fact"><b>Nasıl anlarsın</b>${esc(p.bel)}</div></div></div>
- <div class="pr"><div class="tabs" role="tablist">${T.map(([k,v],i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${i===0}">${v}</button>`).join('')}</div>
- <div class="tp" id="tp"></div><div class="pro"><b>Ne zaman uzman çağırmalı?</b> ${esc(p.pro)}</div></div></div>`;
- const show=k=>{document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));$('#tp').innerHTML=(k==='kim'?`<p class="warn">Etiketteki dozu aşma, ruhsatsız ürün kullanma. Satın almadan önce etiketteki karekodu okutarak ürünün Sağlık Bakanlığı ruhsatını kontrol et. Etken madde adları bilgi amaçlıdır; marka önerisi değildir.</p>${SAFE}`:k==='dog'?`<p class="warn">"Doğal" her zaman zararsız demek değildir; karışımları çocuk ve hayvanlardan uzak tut.</p>`:'')+(k==='dog'?natHTML(p.dog):`<ul>${p[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)};
+ <div class="pr"><div class="pro"><b>Ne zaman uzman çağırmalı?</b> ${esc(p.pro)}</div>${(p.kaynak&&window.KAYNAK)?`<p class="credit tsrc">Kaynaklar: ${p.kaynak.filter(k=>KAYNAK[k]).map(k=>`<a href="${esc(KAYNAK[k][1])}" target="_blank" rel="noopener">${esc(KAYNAK[k][0])}</a>`).join(' · ')}</p>`:''}<div class="tabs" role="tablist">${T.map(([k,v],i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${i===0}">${v}</button>`).join('')}</div>
+ <div class="tp" id="tp"></div></div></div>`;
+ const pane=k=>(k==='kim'?`<p class="warn">Etiketteki dozu aşma, ruhsatsız ürün kullanma. Satın almadan önce etiketteki karekodu okutarak ürünün Sağlık Bakanlığı ruhsatını kontrol et. Etken madde adları bilgi amaçlıdır; marka önerisi değildir.</p>${SAFE}`:k==='dog'?`<p class="warn">"Doğal" her zaman zararsız demek değildir; karışımları çocuk ve hayvanlardan uzak tut.</p>`:'')+(k==='dog'?natHTML(p.dog):`<ul>${p[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
+ $('#tp').innerHTML=T.map(([k])=>`<div class="tpp" role="tabpanel" data-k="${k}">${pane(k)}</div>`).join('');
+ const fitTp=()=>{const pn=$('#panel'),tb=document.querySelector('.tabs');if(pn&&tb)$('#tp').style.minHeight=Math.max(0,pn.clientHeight-tb.offsetHeight-8)+'px'};fitTp();window.onresize=fitTp;
+ const show=k=>{const pn=$('#panel'),tb=document.querySelector('.tabs'),y=tb.getBoundingClientRect().top-pn.getBoundingClientRect().top,tgt=pn.scrollTop+y;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));document.querySelectorAll('#tp .tpp').forEach(d=>{const on=d.dataset.k===k;d.classList.toggle('on',on);d.setAttribute('aria-hidden',!on)});if(y<0)pn.scrollTop=tgt};
  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.k));show('fiz');
  $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#panel').scrollTop=0;lockScroll(true);$('#x').onclick=close;$('#x').focus({preventScroll:true});
  const rl=$('#real');if(rl&&p.foto){rl.onclick=()=>openLB(p);rl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB(p)}}}
